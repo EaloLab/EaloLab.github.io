@@ -1,0 +1,27 @@
+media:
+  - name: media
+    label: Imágenes y Media
+    input: media
+    output: media
+    categories: [image, video]
+
+  - name: cv
+    label: Documentos y CV
+    input: assets
+    output: assets
+    extensions: [pdf]
+
+content:
+  - name: content-es
+    label: Contenido (Español)
+    type: collection
+    path: content/es
+    subfolders: false
+    format: code
+
+  - name: content-en
+    label: Content (English)
+    type: collection
+    path: content
+    subfolders: false
+    format: code

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Luis Carlos Ealo - Technical Artist</title>
-    <meta name="description" content="Luis Carlos Ealo - Game Developer, VR/AR Specialist, Technical Artist y 3D Animator. Portafolio personal.">
+    <meta name="description" content="Luis Carlos Ealo - Game Developer, VR/AR Specialist, Technical Artist and 3D Animator. Personal portfolio.">
     <base href="/">
     <link rel="icon" type="image/png" href="media/favicon.png">
     <!-- Todo se sirve desde este mismo dominio: sin CDNs, sin FOUC. CSS generado con `npm run build` -->
@@ -12,35 +12,46 @@
     <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
     <script src="assets/js/marked.min.js"></script>
+    <script src="assets/js/jspdf.umd.min.js"></script>
+    <script src="assets/js/cv-generator.js"></script>
 </head>
 <body class="font-sans antialiased overflow-x-hidden">
 
     <nav class="hidden md:flex fixed w-full top-0 z-50 glass border-b border-white/5 px-8 py-4 justify-between items-center transition-all duration-300" id="navbar">
-       <div class="flex items-center gap-2">
-            <img src="media/EaloLogo.png" alt="Ealo Logo" class="h-8 md:h-10 w-auto drop-shadow-lg cursor-pointer transition-transform hover:scale-105" onclick="loadMarkdown('content/home.md')">
+        <div class="flex items-center gap-2">
+            <img src="media/EaloLogo.png" alt="Ealo Logo" class="h-8 md:h-10 w-auto drop-shadow-lg cursor-pointer transition-transform hover:scale-105" onclick="loadMarkdown('')">
         </div>
         <div class="flex gap-6">
-            <a href="/" onclick="event.preventDefault(); loadMarkdown('content/home.md')" class="text-sm font-semibold text-gray-400 hover:text-white transition-colors nav-btn" data-file="content/home.md">HOME</a>
-            <a href="/portfolio" onclick="event.preventDefault(); loadMarkdown('content/portfolio.md')" class="text-sm font-semibold text-gray-400 hover:text-white transition-colors nav-btn" data-file="content/portfolio.md">PORTFOLIO</a>
-            <a href="/media" onclick="event.preventDefault(); loadMarkdown('content/media.md')" class="text-sm font-semibold text-gray-400 hover:text-white transition-colors nav-btn" data-file="content/media.md">MEDIA</a>
-            <a href="/academic" onclick="event.preventDefault(); loadMarkdown('content/academic.md')" class="text-sm font-semibold text-gray-400 hover:text-white transition-colors nav-btn" data-file="content/academic.md">ACADEMIC</a>
-            <a href="/store" onclick="event.preventDefault(); loadMarkdown('content/store.md')" class="text-sm font-semibold text-gray-400 hover:text-white transition-colors nav-btn" data-file="content/store.md">STORE</a>
-            <a href="/lab" onclick="event.preventDefault(); loadMarkdown('content/lab.md')" class="text-sm font-semibold text-gray-400 hover:text-white transition-colors nav-btn" data-file="content/lab.md">LAB</a>
+            <a href="/" onclick="event.preventDefault(); loadMarkdown('')" class="text-sm font-semibold text-gray-400 hover:text-white transition-colors nav-btn" data-slug="" data-i18n="navHome">HOME</a>
+            <a href="/portfolio" onclick="event.preventDefault(); loadMarkdown('portfolio')" class="text-sm font-semibold text-gray-400 hover:text-white transition-colors nav-btn" data-slug="portfolio" data-i18n="navPortfolio">PORTFOLIO</a>
+            <a href="/media" onclick="event.preventDefault(); loadMarkdown('media')" class="text-sm font-semibold text-gray-400 hover:text-white transition-colors nav-btn" data-slug="media" data-i18n="navMedia">MEDIA</a>
+            <a href="/academic" onclick="event.preventDefault(); loadMarkdown('academic')" class="text-sm font-semibold text-gray-400 hover:text-white transition-colors nav-btn" data-slug="academic" data-i18n="navAcademic">ACADEMIC</a>
+            <a href="/store" onclick="event.preventDefault(); loadMarkdown('store')" class="text-sm font-semibold text-gray-400 hover:text-white transition-colors nav-btn" data-slug="store" data-i18n="navStore">STORE</a>
+            <a href="/lab" onclick="event.preventDefault(); loadMarkdown('lab')" class="text-sm font-semibold text-gray-400 hover:text-white transition-colors nav-btn" data-slug="lab" data-i18n="navLab">LAB</a>
         </div>
-       <div class="flex gap-5">
+        <div class="flex items-center gap-5">
+            <div class="flex items-center gap-1 bg-white/5 border border-white/10 rounded-full p-1" role="group" aria-label="Language selector">
+                <button type="button" onclick="setLanguage('es')" data-lang-btn="es" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-all cursor-pointer text-gray-400 hover:text-white">ES</button>
+                <button type="button" onclick="setLanguage('en')" data-lang-btn="en" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-all cursor-pointer bg-brand text-white shadow">EN</button>
+            </div>
             <a href="mailto:luiscarlosealo@gmail.com" title="Email" class="text-gray-400 hover:text-brand transition-colors text-lg"><i class="fa-solid fa-envelope"></i></a>
             <a href="https://www.linkedin.com/in/luiscarlosealo/" target="_blank" title="LinkedIn" class="text-gray-400 hover:text-brand transition-colors text-lg"><i class="fa-brands fa-linkedin"></i></a>
         </div>
     </nav>
 
+    <div class="md:hidden fixed top-4 right-4 z-50 glass rounded-full p-1 flex items-center gap-1 shadow-lg" role="group" aria-label="Language selector">
+        <button type="button" onclick="setLanguage('es')" data-lang-btn="es" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-all cursor-pointer text-gray-400 hover:text-white">ES</button>
+        <button type="button" onclick="setLanguage('en')" data-lang-btn="en" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-all cursor-pointer bg-brand text-white shadow">EN</button>
+    </div>
+
     <nav class="md:hidden fixed bottom-4 left-4 right-4 glass rounded-2xl z-50 shadow-2xl">
         <div class="grid grid-cols-6 items-center justify-items-center py-3 px-1">
-            <a href="/" onclick="event.preventDefault(); loadMarkdown('content/home.md')" class="flex flex-col items-center text-gray-400 hover:text-white transition mobile-nav-btn" data-file="content/home.md"><i class="fa-solid fa-house text-lg"></i></a>
-            <a href="/portfolio" onclick="event.preventDefault(); loadMarkdown('content/portfolio.md')" class="flex flex-col items-center text-gray-400 hover:text-white transition mobile-nav-btn" data-file="content/portfolio.md"><i class="fa-solid fa-gamepad text-lg"></i></a>
-            <a href="/media" onclick="event.preventDefault(); loadMarkdown('content/media.md')" class="flex flex-col items-center text-gray-400 hover:text-white transition mobile-nav-btn" data-file="content/media.md"><i class="fa-solid fa-photo-film text-lg"></i></a>
-            <a href="/academic" onclick="event.preventDefault(); loadMarkdown('content/academic.md')" class="flex flex-col items-center text-gray-400 hover:text-white transition mobile-nav-btn" data-file="content/academic.md"><i class="fa-solid fa-graduation-cap text-lg"></i></a>
-            <a href="/store" onclick="event.preventDefault(); loadMarkdown('content/store.md')" class="flex flex-col items-center text-gray-400 hover:text-white transition mobile-nav-btn" data-file="content/store.md"><i class="fa-solid fa-store text-lg"></i></a>
-            <a href="/lab" onclick="event.preventDefault(); loadMarkdown('content/lab.md')" class="flex flex-col items-center text-gray-400 hover:text-white transition mobile-nav-btn" data-file="content/lab.md"><i class="fa-solid fa-flask text-lg"></i></a>
+            <a href="/" onclick="event.preventDefault(); loadMarkdown('')" class="flex flex-col items-center text-gray-400 hover:text-white transition mobile-nav-btn" data-slug=""><i class="fa-solid fa-house text-lg"></i></a>
+            <a href="/portfolio" onclick="event.preventDefault(); loadMarkdown('portfolio')" class="flex flex-col items-center text-gray-400 hover:text-white transition mobile-nav-btn" data-slug="portfolio"><i class="fa-solid fa-gamepad text-lg"></i></a>
+            <a href="/media" onclick="event.preventDefault(); loadMarkdown('media')" class="flex flex-col items-center text-gray-400 hover:text-white transition mobile-nav-btn" data-slug="media"><i class="fa-solid fa-photo-film text-lg"></i></a>
+            <a href="/academic" onclick="event.preventDefault(); loadMarkdown('academic')" class="flex flex-col items-center text-gray-400 hover:text-white transition mobile-nav-btn" data-slug="academic"><i class="fa-solid fa-graduation-cap text-lg"></i></a>
+            <a href="/store" onclick="event.preventDefault(); loadMarkdown('store')" class="flex flex-col items-center text-gray-400 hover:text-white transition mobile-nav-btn" data-slug="store"><i class="fa-solid fa-store text-lg"></i></a>
+            <a href="/lab" onclick="event.preventDefault(); loadMarkdown('lab')" class="flex flex-col items-center text-gray-400 hover:text-white transition mobile-nav-btn" data-slug="lab"><i class="fa-solid fa-flask text-lg"></i></a>
         </div>
     </nav>
 
@@ -58,14 +69,14 @@
             <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 tracking-tighter drop-shadow-2xl">
                 Luis Carlos <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand to-brandLight">Ealo.</span>
             </h1>
-            <p class="text-xl md:text-2xl text-gray-300 font-light mb-8 drop-shadow-lg leading-relaxed">
-                Game Developer <span class="text-brand px-2">•</span> VR/AR Specialist <span class="text-brand px-2">•</span> Technical Artist <span class="text-brand px-2">•</span> 3D Animator <span class="text-brand px-2">•</span> Master in Creation & Audiovisual Studies <span class="text-brand px-2">•</span> Computer Engineer
+            <p id="hero-subtitle" class="text-xl md:text-2xl text-gray-300 font-light mb-8 drop-shadow-lg leading-relaxed">
+                Game Developer <span class="text-brand px-2">•</span> VR/AR Specialist <span class="text-brand px-2">•</span> Technical Artist <span class="text-brand px-2">•</span> 3D Animator <span class="text-brand px-2">•</span> Master in Creation &amp; Audiovisual Studies <span class="text-brand px-2">•</span> Computer Engineer
             </p>
            
             <div class="flex flex-wrap justify-center items-center gap-6 mt-4">
-                <a href="assets/CV_Luis_Carlos_Ealo.pdf" target="_blank" class="glass text-white px-6 py-3 rounded-xl font-bold hover:bg-brand/20 hover:border-brand transition-all flex items-center gap-2 shadow-lg">
-                    <i class="fa-solid fa-file-pdf text-brand"></i> Download CV
-                </a>
+                <button type="button" id="download-cv-btn" onclick="downloadGeneratedCV()" class="glass text-white px-6 py-3 rounded-xl font-bold hover:bg-brand/20 hover:border-brand transition-all flex items-center gap-2 shadow-lg cursor-pointer">
+                    <i id="download-cv-icon" class="fa-solid fa-file-pdf text-brand"></i> <span data-i18n="downloadCv">Download CV</span>
+                </button>
                 
                 <div class="flex items-center justify-center gap-3 sm:gap-5 px-6 py-3 glass rounded-xl">
                     <a href="mailto:luiscarlosealo@gmail.com" title="Email" class="w-8 flex justify-center text-gray-400 hover:text-white hover:scale-125 transition-all duration-300 text-xl"><i class="fa-solid fa-envelope"></i></a>
@@ -81,20 +92,20 @@
 
     <section id="featured-section" class="relative z-20 max-w-6xl mx-auto px-6 mt-8 md:-mt-16 mb-28 md:mb-8">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div onclick="loadMarkdown('content/portfolio.md')" class="glass-card p-6 rounded-2xl cursor-pointer transition-all flex flex-col items-start group">
+            <div onclick="loadMarkdown('portfolio')" class="glass-card p-6 rounded-2xl cursor-pointer transition-all flex flex-col items-start group">
                 <div class="bg-white/5 p-3 rounded-lg mb-4 text-brand group-hover:scale-110 transition-transform"><i class="fa-solid fa-gamepad text-2xl"></i></div>
-                <h3 class="text-white font-bold text-xl mb-2">Interactive Portfolio</h3>
-                <p class="text-gray-400 text-sm">Explore my latest real-time projects, animations, and VR environments.</p>
+                <h3 class="text-white font-bold text-xl mb-2" data-i18n="featPortfolioTitle">Interactive Portfolio</h3>
+                <p class="text-gray-400 text-sm" data-i18n="featPortfolioDesc">Explore my latest real-time projects, animations, and VR environments.</p>
             </div>
-            <div onclick="loadMarkdown('content/academic.md')" class="glass-card p-6 rounded-2xl cursor-pointer transition-all flex flex-col items-start group">
+            <div onclick="loadMarkdown('academic')" class="glass-card p-6 rounded-2xl cursor-pointer transition-all flex flex-col items-start group">
                 <div class="bg-white/5 p-3 rounded-lg mb-4 text-brand group-hover:scale-110 transition-transform"><i class="fa-solid fa-graduation-cap text-2xl"></i></div>
-                <h3 class="text-white font-bold text-xl mb-2">Academic Hub</h3>
-                <p class="text-gray-400 text-sm">Access resources, articles, and material from my university courses.</p>
+                <h3 class="text-white font-bold text-xl mb-2" data-i18n="featAcademicTitle">Academic Hub</h3>
+                <p class="text-gray-400 text-sm" data-i18n="featAcademicDesc">Access resources, articles, and material from my university courses.</p>
             </div>
-            <div onclick="loadMarkdown('content/media.md')" class="glass-card p-6 rounded-2xl cursor-pointer transition-all flex flex-col items-start group">
+            <div onclick="loadMarkdown('media')" class="glass-card p-6 rounded-2xl cursor-pointer transition-all flex flex-col items-start group">
                 <div class="bg-white/5 p-3 rounded-lg mb-4 text-brand group-hover:scale-110 transition-transform"><i class="fa-solid fa-photo-film text-2xl"></i></div>
-                <h3 class="text-white font-bold text-xl mb-2">Public Presence</h3>
-                <p class="text-gray-400 text-sm">Watch interviews, behind-the-scenes, and industry talks.</p>
+                <h3 class="text-white font-bold text-xl mb-2" data-i18n="featMediaTitle">Public Presence</h3>
+                <p class="text-gray-400 text-sm" data-i18n="featMediaDesc">Watch interviews, behind-the-scenes, and industry talks.</p>
             </div>
         </div>
     </section>
@@ -108,34 +119,205 @@
     </main>
 
     <script>
-        // Rutas: slug de la URL -> archivo Markdown y título de la pestaña
+        // Rutas: slug de la URL -> archivo Markdown base
         const ROUTES = {
-            '':         { file: 'content/home.md',      title: 'Luis Carlos Ealo - Technical Artist' },
-            'portfolio':{ file: 'content/portfolio.md', title: 'Portfolio | Luis Carlos Ealo' },
-            'media':    { file: 'content/media.md',     title: 'Media | Luis Carlos Ealo' },
-            'academic': { file: 'content/academic.md',  title: 'Academic | Luis Carlos Ealo' },
-            'store':    { file: 'content/store.md',     title: 'Store | Luis Carlos Ealo' },
-            'lab':      { file: 'content/lab.md',       title: 'Lab | Luis Carlos Ealo' }
+            '':          { file: 'home.md' },
+            'portfolio': { file: 'portfolio.md' },
+            'media':     { file: 'media.md' },
+            'academic':  { file: 'academic.md' },
+            'store':     { file: 'store.md' },
+            'lab':       { file: 'lab.md' }
         };
         // Alias en español que redirigen a la ruta canónica
         const ROUTE_ALIASES = { 'portafolio': 'portfolio', 'academico': 'academic', 'tienda': 'store' };
+
+        const LANG_STORAGE_KEY = 'ealo_lang';
+        const SPANISH_COUNTRIES = new Set([
+            'AR', 'BO', 'CL', 'CO', 'CR', 'CU', 'DO', 'EC', 'ES', 'GQ',
+            'GT', 'HN', 'MX', 'NI', 'PA', 'PE', 'PR', 'PY', 'SV', 'UY', 'VE'
+        ]);
+        const SPANISH_TIMEZONES = [
+            'Europe/Madrid', 'Atlantic/Canary', 'America/Bogota', 'America/Mexico_City',
+            'America/Monterrey', 'America/Cancun', 'America/Tijuana', 'America/Chihuahua',
+            'America/Merida', 'America/Mazatlan', 'America/Hermosillo', 'America/Argentina/',
+            'America/Lima', 'America/Santiago', 'America/Caracas', 'America/Guayaquil',
+            'America/La_Paz', 'America/Montevideo', 'America/Asuncion', 'America/Costa_Rica',
+            'America/Panama', 'America/Guatemala', 'America/Tegucigalpa', 'America/El_Salvador',
+            'America/Managua', 'America/Havana', 'America/Santo_Domingo', 'America/Puerto_Rico'
+        ];
+
+        const I18N = {
+            en: {
+                metaDescription: 'Luis Carlos Ealo - Game Developer, VR/AR Specialist, Technical Artist and 3D Animator. Personal portfolio.',
+                navHome: 'HOME',
+                navPortfolio: 'PORTFOLIO',
+                navMedia: 'MEDIA',
+                navAcademic: 'ACADEMIC',
+                navStore: 'STORE',
+                navLab: 'LAB',
+                downloadCv: 'Download CV',
+                heroSubtitle: 'Game Developer <span class="text-brand px-2">•</span> VR/AR Specialist <span class="text-brand px-2">•</span> Technical Artist <span class="text-brand px-2">•</span> 3D Animator <span class="text-brand px-2">•</span> Master in Creation &amp; Audiovisual Studies <span class="text-brand px-2">•</span> Computer Engineer',
+                featPortfolioTitle: 'Interactive Portfolio',
+                featPortfolioDesc: 'Explore my latest real-time projects, animations, and VR environments.',
+                featAcademicTitle: 'Academic Hub',
+                featAcademicDesc: 'Access resources, articles, and material from my university courses.',
+                featMediaTitle: 'Public Presence',
+                featMediaDesc: 'Watch interviews, behind-the-scenes, and industry talks.',
+                comingSoon: 'Content coming soon',
+                titles: {
+                    '': 'Luis Carlos Ealo - Technical Artist',
+                    'portfolio': 'Portfolio | Luis Carlos Ealo',
+                    'media': 'Media | Luis Carlos Ealo',
+                    'academic': 'Academic | Luis Carlos Ealo',
+                    'store': 'Store | Luis Carlos Ealo',
+                    'lab': 'Lab | Luis Carlos Ealo'
+                }
+            },
+            es: {
+                metaDescription: 'Luis Carlos Ealo - Desarrollador de Videojuegos, Especialista en VR/AR, Artista Técnico Senior y Animador 3D. Portafolio personal.',
+                navHome: 'INICIO',
+                navPortfolio: 'PORTAFOLIO',
+                navMedia: 'MEDIA',
+                navAcademic: 'ACADÉMICO',
+                navStore: 'TIENDA',
+                navLab: 'LAB',
+                downloadCv: 'Descargar CV',
+                heroSubtitle: 'Desarrollador de Videojuegos <span class="text-brand px-2">•</span> Especialista en VR/AR <span class="text-brand px-2">•</span> Artista Técnico Senior <span class="text-brand px-2">•</span> Animador 3D <span class="text-brand px-2">•</span> Magíster en Creación y Estudios Audiovisuales <span class="text-brand px-2">•</span> Ingeniero de Sistemas',
+                featPortfolioTitle: 'Portafolio Interactivo',
+                featPortfolioDesc: 'Explora mis últimos proyectos en tiempo real, animaciones y entornos de VR.',
+                featAcademicTitle: 'Espacio Académico',
+                featAcademicDesc: 'Accede a recursos, artículos y material de mis cursos universitarios.',
+                featMediaTitle: 'Presencia Pública',
+                featMediaDesc: 'Mira entrevistas, detrás de cámaras y charlas de la industria.',
+                comingSoon: 'Contenido en preparación',
+                titles: {
+                    '': 'Luis Carlos Ealo - Artista Técnico Senior',
+                    'portfolio': 'Portafolio | Luis Carlos Ealo',
+                    'media': 'Media | Luis Carlos Ealo',
+                    'academic': 'Académico | Luis Carlos Ealo',
+                    'store': 'Tienda | Luis Carlos Ealo',
+                    'lab': 'Lab | Luis Carlos Ealo'
+                }
+            }
+        };
+
+        let currentLang = 'en';
+        let currentSlug = '';
+        let loadCounter = 0;
+        window.getCurrentLanguage = () => currentLang;
+
+        async function fetchWithTimeout(url, ms = 1500) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), ms);
+            try {
+                return await fetch(url, { signal: controller.signal, cache: 'no-store' });
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        async function detectLanguage() {
+            const queryLang = new URLSearchParams(location.search).get('lang');
+            if (queryLang === 'es' || queryLang === 'en') return queryLang;
+
+            try {
+                const saved = localStorage.getItem(LANG_STORAGE_KEY);
+                if (saved === 'es' || saved === 'en') return saved;
+            } catch (_) {}
+
+            // 1. Geolocalización nativa de Cloudflare Pages (/cdn-cgi/trace)
+            try {
+                const res = await fetchWithTimeout('/cdn-cgi/trace', 1500);
+                const ct = res.headers.get('content-type') || '';
+                if (res.ok && !ct.includes('text/html')) {
+                    const body = await res.text();
+                    const match = body.match(/^loc=([A-Z]{2})$/m);
+                    if (match) return SPANISH_COUNTRIES.has(match[1]) ? 'es' : 'en';
+                }
+            } catch (_) {}
+
+            // 2. Respaldo por IP (para desarrollo local o entornos sin Cloudflare)
+            try {
+                const res = await fetchWithTimeout('https://api.country.is/', 1500);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && typeof data.country === 'string' && /^[A-Z]{2}$/.test(data.country)) {
+                        return SPANISH_COUNTRIES.has(data.country) ? 'es' : 'en';
+                    }
+                }
+            } catch (_) {}
+
+            // 3. Respaldo por zona horaria e idioma del navegador
+            try {
+                const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+                if (SPANISH_TIMEZONES.some(item => tz === item || (item.endsWith('/') && tz.startsWith(item)))) {
+                    return 'es';
+                }
+            } catch (_) {}
+
+            const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+            return langs.some(l => l.toLowerCase().startsWith('es')) ? 'es' : 'en';
+        }
+
+        function applyLanguage(lang) {
+            currentLang = lang === 'es' ? 'es' : 'en';
+            const dict = I18N[currentLang];
+            document.documentElement.lang = currentLang;
+
+            const metaDesc = document.querySelector('meta[name="description"]');
+            if (metaDesc) metaDesc.setAttribute('content', dict.metaDescription);
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+
+            const heroSubtitle = document.getElementById('hero-subtitle');
+            if (heroSubtitle) heroSubtitle.innerHTML = dict.heroSubtitle;
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                const isActive = btn.getAttribute('data-lang-btn') === currentLang;
+                btn.className = isActive
+                    ? 'lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-all cursor-pointer bg-brand text-white shadow'
+                    : 'lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-all cursor-pointer text-gray-400 hover:text-white';
+            });
+
+            if (dict.titles[currentSlug]) {
+                document.title = dict.titles[currentSlug];
+            }
+        }
+
+        function setLanguage(lang) {
+            const target = lang === 'es' ? 'es' : 'en';
+            try {
+                localStorage.setItem(LANG_STORAGE_KEY, target);
+            } catch (_) {}
+            if (target === currentLang) return;
+            applyLanguage(target);
+            loadMarkdown(currentSlug, false, false);
+        }
 
         function slugFromLocation() {
             let slug = location.pathname.replace(/^\/+|\/+$/g, '').replace(/\.html$/, '').replace(/^index$/, '').toLowerCase();
             return ROUTE_ALIASES[slug] || slug;
         }
 
-        function slugFromFile(path) {
-            return Object.keys(ROUTES).find(k => ROUTES[k].file === path) || '';
+        function resolveSlug(input) {
+            if (!input) return '';
+            if (Object.prototype.hasOwnProperty.call(ROUTES, input)) return input;
+            const normalized = input.replace(/^content\/(es\/)?/, '');
+            return Object.keys(ROUTES).find(k => ROUTES[k].file === normalized) || '';
         }
 
-        let loadCounter = 0;
-
-        async function loadMarkdown(path, pushState = true) {
-            const slug = slugFromFile(path);
+        async function loadMarkdown(fileOrSlug, pushState = true, scrollTop = true) {
+            const slug = resolveSlug(fileOrSlug);
+            currentSlug = slug;
+            const route = ROUTES[slug] || ROUTES[''];
+            const path = (currentLang === 'es' ? 'content/es/' : 'content/') + route.file;
             const url = slug ? '/' + slug : '/';
             if (pushState && location.pathname !== url) history.pushState({ slug }, '', url);
-            document.title = ROUTES[slug].title;
+            document.title = I18N[currentLang].titles[slug] || I18N[currentLang].titles[''];
+
             const myLoad = ++loadCounter;
             const contentArea = document.getElementById('content-area');
             const heroSection = document.getElementById('hero-section');
@@ -143,7 +325,7 @@
             
             contentArea.style.opacity = 0;
             
-            if(path.includes('home.md')) {
+            if (slug === '') {
                 heroSection.style.display = 'flex';
                 featuredSection.style.display = 'block';
             } else {
@@ -152,11 +334,15 @@
             }
             
             document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.className = btn.getAttribute('data-file') === path ? "text-sm font-semibold text-brand transition-colors nav-btn" : "text-sm font-semibold text-gray-400 hover:text-white transition-colors nav-btn";
+                btn.className = btn.getAttribute('data-slug') === slug
+                    ? 'text-sm font-semibold text-brand transition-colors nav-btn'
+                    : 'text-sm font-semibold text-gray-400 hover:text-white transition-colors nav-btn';
             });
 
             document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
-                btn.className = btn.getAttribute('data-file') === path ? "flex flex-col items-center text-brand transition mobile-nav-btn" : "flex flex-col items-center text-gray-400 hover:text-white transition mobile-nav-btn";
+                btn.className = btn.getAttribute('data-slug') === slug
+                    ? 'flex flex-col items-center text-brand transition mobile-nav-btn'
+                    : 'flex flex-col items-center text-gray-400 hover:text-white transition mobile-nav-btn';
             });
             
             try {
@@ -170,7 +356,7 @@
                     if (myLoad !== loadCounter) return; // se navegó a otra sección mientras tanto
                     const rawHtml = marked.parse(text, { breaks: true });
                     
-                    if (path.includes('portfolio.md') || path.includes('media.md') || path.includes('academic.md') || path.includes('store.md') || path.includes('lab.md')) {
+                    if (slug !== '') {
                         const parserContainer = document.createElement('div');
                         parserContainer.innerHTML = rawHtml;
                         
@@ -253,7 +439,10 @@
                                     
                                     // Verificamos si la tarjeta requiere botones grandes apilados
                                     const titleText = currentCard.querySelector('h3') ? currentCard.querySelector('h3').innerText : '';
-                                    const isStackedButtonCard = titleText.includes('Researcher Profiles') || titleText.includes('Explore More Work');
+                                    const isStackedButtonCard = titleText.includes('Researcher Profiles')
+                                        || titleText.includes('Perfiles de Investigador')
+                                        || titleText.includes('Explore More Work')
+                                        || titleText.includes('Explorar Más Trabajo');
                                     
                                     if (isStackedButtonCard) {
                                         // Diseño especial apilado para perfiles y CTA principal
@@ -277,7 +466,8 @@
                                         linksContainer.className = 'flex flex-wrap gap-2 mt-auto pt-4';
                                         links.forEach(a => {
                                             a.target = '_blank';
-                                            const isDownload = a.innerText.toLowerCase().includes('download');
+                                            const lowerText = a.innerText.toLowerCase();
+                                            const isDownload = lowerText.includes('download') || lowerText.includes('descargar');
                                             a.className = isDownload 
                                                 ? 'inline-flex items-center gap-2 text-xs font-bold text-white bg-brand/20 hover:bg-brand/40 border border-brand/50 px-4 py-2 rounded-lg transition-all tracking-wider uppercase'
                                                 : 'inline-flex items-center gap-2 text-xs font-bold text-gray-300 bg-white/5 hover:bg-white/10 border border-white/10 px-4 py-2 rounded-lg transition-all tracking-wider uppercase';
@@ -302,14 +492,14 @@
                     }
                     
                     contentArea.style.opacity = 1;
-                    if(!path.includes('home.md')) {
+                    if (scrollTop && slug !== '') {
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                     }
                 }, 300);
             } catch (error) {
                 setTimeout(() => {
                     if (myLoad !== loadCounter) return;
-                    contentArea.innerHTML = `<h2 class="text-white font-bold">Contenido en preparación</h2>`;
+                    contentArea.innerHTML = `<h2 class="text-white font-bold">${I18N[currentLang].comingSoon}</h2>`;
                     contentArea.style.opacity = 1;
                 }, 300);
             }
@@ -324,13 +514,17 @@
         // Carga inicial según la URL (/portfolio, /lab...). Si no existe, vuelve a home.
         function loadFromLocation() {
             const slug = slugFromLocation();
-            const route = ROUTES[slug] || ROUTES[''];
-            if (!ROUTES[slug]) history.replaceState({ slug: '' }, '', '/');
-            else if (location.pathname !== (slug ? '/' + slug : '/')) history.replaceState({ slug }, '', slug ? '/' + slug : '/');
-            loadMarkdown(route.file, false);
+            const validSlug = Object.prototype.hasOwnProperty.call(ROUTES, slug) ? slug : '';
+            if (!validSlug && slug !== '') history.replaceState({ slug: '' }, '', '/');
+            else if (location.pathname !== (validSlug ? '/' + validSlug : '/')) history.replaceState({ slug: validSlug }, '', validSlug ? '/' + validSlug : '/');
+            loadMarkdown(validSlug, false);
         }
 
-        window.onload = loadFromLocation;
+        window.onload = async () => {
+            const detected = await detectLanguage();
+            applyLanguage(detected);
+            loadFromLocation();
+        };
         window.addEventListener('popstate', loadFromLocation);
 
         // FUNCION PARA CREAR LA VENTANA FLOTANTE (LIGHTBOX)
