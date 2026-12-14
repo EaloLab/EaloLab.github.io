@@ -5,10 +5,10 @@ Senior Technical Artist and Game Developer with over 25 years of experience in t
 ## Skills
 
 **Game Engines:**
-Unity 3D, Unreal Engine, Roblox Studio, GameMaker, GDevelop
+Unity 3D, Unreal Engine, Roblox Studio, Three.js, GameMaker, GDevelop
 
 **Programming:**
-C#, Python, JavaScript, HTML, CSS, GIT
+C#, JavaScript, TypeScript, Vite, CSS, HTML, GIT
 
 **3D & Technical Art:**
 Maya, Houdini, Blender, 3Ds Max, ZBrush, Substance Painter, Mudbox
