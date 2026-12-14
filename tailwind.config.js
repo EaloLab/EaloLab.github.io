@@ -1,8 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  // Incluye los .md porque contienen clases de Tailwind (p. ej. los iframes de lab.md)
-  // y el JS de index.html, que genera clases dinámicamente como strings.
-  content: ['./index.html', './content/**/*.md'],
+  // El HTML y los scripts generan clases dinámicamente como strings.
+  content: ['./index.html', './assets/js/cv-generator.js'],
   theme: {
     extend: {
       fontFamily: { sans: ['Outfit', 'sans-serif'] },

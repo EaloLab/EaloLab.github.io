@@ -1,0 +1,138 @@
+sections:
+  - title_es: "Masterclasses y Charlas"
+    title_en: "Masterclasses & Talks"
+    items:
+      - title_es: "Seminario Académico 9 Ecologías Digitales"
+        title_en: "Seminario Académico 9 Ecologías Digitales"
+        description_es: "Ponencia sobre mi trabajo de grado de maestría: \"Univerzoom: Una Propuesta Narrativa en Realidad Aumentada para la Divulgación de la Ciencia en Temas de Astrofísica.\""
+        description_en: "Ponencia sobre mi trabajo de grado de maestría: \"Univerzoom: Una Propuesta Narrativa en Realidad Aumentada para la Divulgación de la Ciencia en Temas de Astrofísica.\""
+        images:
+          - src: "https://img.youtube.com/vi/T2ybrnhKjdc/maxresdefault.jpg"
+            alt_es: "Seminario 9 Ecologías Digitales"
+            alt_en: "Seminario 9 Ecologías Digitales"
+            zoomable: false
+        links:
+          - label_es: "Ver en YouTube"
+            label_en: "Watch on YouTube"
+            url: "https://www.youtube.com/watch?v=T2ybrnhKjdc"
+
+      - title_es: "Integración de Assets para Videojuegos con Unity Engine"
+        title_en: "Assets Integration for Videogames using Unity Engine"
+        description_es: "Un análisis profundo sobre pipelines de integración de assets y flujos de trabajo de optimización para videojuegos usando Unity."
+        description_en: "A deep dive into asset integration pipelines and optimization workflows for video games using Unity."
+        embeds:
+          - url: "https://www.youtube.com/embed/8SlRvc5nvFE?modestbranding=1&rel=0&iv_load_policy=3"
+
+  - title_es: "Detrás de Cámaras y Perspectivas de la Industria"
+    title_en: "Behind the Scenes & Industry Insights"
+    items:
+      - title_es: "Cómo Funciona la Fotogrametría"
+        title_en: "How Photogrammetry Works"
+        description_es: "Descubre qué es la fotogrametría y sus aplicaciones en la industria de los videojuegos."
+        description_en: "Discover what photogrammetry is and its applications in the video game industry."
+        embeds:
+          - url: "https://www.instagram.com/reel/DVZa8F0E0PI/embed/"
+
+      - title_es: "Detrás de Cámaras de Torahlive: Animación 3D"
+        title_en: "Torahlive's Behind the Scenes: 3D Animation"
+        description_es: "Desglose técnico del proceso y el pipeline de animación 3D desarrollado para el proyecto Torahlive."
+        description_en: "A technical breakdown of the 3D animation process and pipeline developed for the Torahlive project."
+        embeds:
+          - url: "https://www.youtube.com/embed/R9c8KkGWhyk?modestbranding=1&rel=0&iv_load_policy=3"
+
+      - title_es: "Mi Historia como Artista Técnico"
+        title_en: "My Story as a Technical Artist"
+        description_es: "Reflexiones sobre mi recorrido personal, trayectoria y cómo di el salto hacia el Arte Técnico y la industria del desarrollo de videojuegos."
+        description_en: "Insights into my personal journey, background, and how I transitioned into the Technical Art and game development industry."
+        embeds:
+          - url: "https://www.instagram.com/p/C-lmhgrygHe/embed/"
+
+      - title_es: "Detrás de Cámaras de Torahlive: Líquidos"
+        title_en: "Torahlive's Behind the Scenes: Liquids"
+        description_es: "Desglose técnico de simulaciones de fluidos y renderizado de líquidos aplicado a flujos de trabajo de animación 3D."
+        description_en: "Technical breakdown of fluid simulations and liquid rendering applied to 3D animation workflows."
+        embeds:
+          - url: "https://www.youtube.com/embed/a_vwH9bKwaY?modestbranding=1&rel=0&iv_load_policy=3"
+
+      - title_es: "El Rol del Artista Técnico"
+        title_en: "The Technical Artist Role"
+        description_es: "Un desglose de las responsabilidades diarias, desafíos y la intersección única entre arte y programación que exige este rol."
+        description_en: "A breakdown of the day-to-day responsibilities, challenges, and the unique intersection of art and programming required for this role."
+        embeds:
+          - url: "https://www.instagram.com/p/C5YZ5PHLF7W/embed/"
+
+  - title_es: "Prensa, Academia y Emprendimientos"
+    title_en: "Press, Academy & Ventures"
+    items:
+      - title_es: "Eatud-IA"
+        title_en: "Eatud-IA"
+        description_es: "Video promocional del programa de formación liderado por la Alcaldía de Medellín, enfocado en la educación en Arte Digital y Videojuegos."
+        description_en: "Promotional video for the training program led by the Mayor's Office of Medellín, focused on Digital Art and Video Games education."
+        embeds:
+          - url: "https://www.instagram.com/reel/DYDPDygvTWf/embed/"
+
+      - title_es: "Comunicado de Prensa Ecologías Digitales"
+        title_en: "Ecologías Digitales Press Release"
+        description_es: "Comunicado oficial de prensa que detalla el laboratorio artístico para la creación 2D y 3D con jóvenes de la Comuna 1, Popular en Medellín."
+        description_en: "Official press release detailing the artistic laboratory for 2D and 3D creation with youth from Comuna 1, Popular in Medellín."
+        images:
+          - src: "media/Ecopress.jpg"
+            alt_es: "Prensa Ecologías Medellín"
+            alt_en: "Ecologías Medellín Press"
+            zoomable: false
+        links:
+          - label_es: "Leer Comunicado Oficial"
+            label_en: "Read Official Press Release"
+            url: "https://www.medellin.gov.co/es/sala-de-prensa/noticias/jovenes-de-la-comuna-1-popular-participaran-en-laboratorio-artistico-para-creacion-2d-y-3d-con-los-computadores-futuro/"
+
+      - title_es: "Academy by PolygonUs"
+        title_en: "Academy by PolygonUs"
+        description_es: "Información e inscripciones abiertas para los programas académicos y formación ofrecidos por PolygonUs."
+        description_en: "Information and open registrations for the academic programs and training offered by PolygonUs."
+        embeds:
+          - url: "https://www.linkedin.com/embed/feed/update/urn:li:activity:7330356479931146241"
+
+      - title_es: "Ecologías Digitales: Presencias y co-creación en la virtualidad"
+        title_en: "Ecologías Digitales: Presencias y co-creación en la virtualidad"
+        description_es: "Seminario académico sobre presencias digitales y co-creación en entornos virtuales."
+        description_en: "Academic seminar discussing digital presences and co-creation in virtual environments."
+        embeds:
+          - url: "https://www.youtube.com/embed/fwN60dTCUwo?modestbranding=1&rel=0&iv_load_policy=3"
+
+      - title_es: "Prensa 9° Ecologías Digitales"
+        title_en: "9° Ecologías digitales Press"
+        description_es: "9.º Seminario de Ecologías Digitales enfocado en la co-creación virtual interactiva."
+        description_en: "9th Digital Ecologies seminar focusing on interactive virtual co-creation."
+        embeds:
+          - url: "https://www.youtube.com/embed/BOP1djdNlfw?modestbranding=1&rel=0&iv_load_policy=3"
+
+      - title_es: "Mi Primer Emprendimiento: D3 Interactive"
+        title_en: "My First Entrepreneurship: D3 Interactive"
+        description_es: "Un vistazo retrospectivo a mi primer emprendimiento en el ámbito del desarrollo interactivo y 3D. Dado que el enlace web original ya no está disponible, estos recortes de periódico conservan el registro de nuestro trabajo inicial."
+        description_en: "A look back at my foundational venture in the interactive and 3D development space. As the original web link is no longer available, these scans from the newspaper article provide evidence of our early work."
+        images:
+          - src: "media/Colombiano1.png"
+            alt_es: "Documento Periódico D3 Interactive 1"
+            alt_en: "D3 Interactive Newspaper Scan 1"
+            zoomable: true
+          - src: "media/Colombiano2.png"
+            alt_es: "Documento Periódico D3 Interactive 2"
+            alt_en: "D3 Interactive Newspaper Scan 2"
+            zoomable: true
+
+  - title_es: "Creación de Contenido"
+    title_en: "Content Creation"
+    items:
+      - title_es: "Ealo Rider Vlog"
+        title_en: "Ealo Rider Vlog"
+        description_es: "Un proyecto audiovisual personal que documenta viajes en motocicleta por paisajes rurales. Este espacio me permite experimentar con cámaras de 360 grados, edición de video y narrativa inmersiva fuera de los motores de videojuegos."
+        description_en: "A personal audiovisual project documenting motorcycle journeys across rural landscapes. This space allows me to experiment with 360-degree cameras, video editing, and immersive storytelling outside of game engines."
+        images:
+          - src: "media/EaloRider.jpg"
+            alt_es: "Viajes en Motocicleta Colombia 360"
+            alt_en: "Motorcycle Travel Colombia 360"
+            zoomable: false
+        links:
+          - label_es: "Visitar Ealo Rider"
+            label_en: "Visit Ealo Rider"
+            url: "https://www.youtube.com/@EaloRider"

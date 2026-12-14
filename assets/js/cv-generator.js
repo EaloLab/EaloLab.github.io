@@ -14,6 +14,25 @@
         sidebarMuted: [168, 171, 178]
     };
 
+    var SECTION_LABELS = {
+        en: {
+            profile: 'PROFESSIONAL PROFILE',
+            experience: 'PROFESSIONAL EXPERIENCE',
+            teaching: 'TEACHING AND RESEARCH EXPERIENCE',
+            skills: 'SKILLS',
+            education: 'EDUCATION',
+            contact: 'CONTACT ME'
+        },
+        es: {
+            profile: 'PERFIL PROFESIONAL',
+            experience: 'EXPERIENCIA PROFESIONAL',
+            teaching: 'EXPERIENCIA DOCENTE E INVESTIGATIVA',
+            skills: 'HABILIDADES',
+            education: 'EDUCACIÓN',
+            contact: 'CONTACTO'
+        }
+    };
+
     function getJsPDF() {
         if (global.jspdf && global.jspdf.jsPDF) return global.jspdf.jsPDF;
         if (typeof require === 'function') {
@@ -25,146 +44,23 @@
         throw new Error('jsPDF library is not loaded.');
     }
 
-    function normalizeText(str) {
-        return String(str || '')
-            .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1')
-            .replace(/\*\*([^*]+)\*\*/g, '$1')
-            .replace(/\*([^*]+)\*/g, '$1')
-            .replace(/`([^`]+)`/g, '$1')
-            .replace(/\s+/g, ' ')
-            .trim();
-    }
-
-    function classifySection(title) {
-        var t = title.toLowerCase();
-        if (t.includes('freelance')) return { kind: 'exclude', slot: 'none', order: 999 };
-        if (t.includes('profile') || t.includes('perfil')) return { kind: 'profile', slot: 'main', order: 1 };
-        if (t.includes('professional experience') || t.includes('experiencia profesional')) return { kind: 'entries', slot: 'main', order: 2 };
-        if (t.includes('teaching') || t.includes('docente')) return { kind: 'entries', slot: 'main', order: 3 };
-        if (t.includes('skills') || t.includes('habilidades')) return { kind: 'skills', slot: 'sidebar', order: 4 };
-        if (t.includes('education') || t.includes('educaci')) return { kind: 'education', slot: 'sidebar', order: 5 };
-        return { kind: 'entries', slot: 'main', order: 50 };
-    }
-
-    function parseMarkdownSections(markdownText) {
-        var lines = String(markdownText || '').replace(/\r\n/g, '\n').split('\n');
-        var rawSections = [];
-        var current = null;
-
-        lines.forEach(function (rawLine) {
-            var headingMatch = rawLine.match(/^##\s+(.+?)\s*$/);
-            if (headingMatch) {
-                if (current) rawSections.push(current);
-                current = { title: normalizeText(headingMatch[1]), lines: [] };
-            } else if (current) {
-                current.lines.push(rawLine);
-            }
-        });
-        if (current) rawSections.push(current);
-
-        return rawSections
-            .map(function (sec, idx) {
-                var meta = classifySection(sec.title);
-                return {
-                    title: sec.title,
-                    lines: sec.lines,
-                    kind: meta.kind,
-                    slot: meta.slot,
-                    order: meta.order,
-                    index: idx
-                };
-            })
-            .filter(function (sec) {
-                return sec.kind !== 'exclude';
-            })
-            .sort(function (a, b) {
-                if (a.order !== b.order) return a.order - b.order;
-                return a.index - b.index;
-            });
-    }
-
-    function parseEntryItems(lines) {
-        var entries = [];
-        var current = null;
-
-        lines.forEach(function (rawLine) {
-            var trimmed = rawLine.trim();
-            if (!trimmed) return;
-
-            var boldMatch = trimmed.match(/^\*\*(.+?)\*\*$/);
-            if (boldMatch) {
-                current = {
-                    title: normalizeText(boldMatch[1]),
-                    org: '',
-                    date: '',
-                    lines: []
-                };
-                entries.push(current);
-                return;
-            }
-
-            if (!current) {
-                current = { title: '', org: '', date: '', lines: [] };
-                entries.push(current);
-            }
-
-            if (!current.org && trimmed.indexOf('|') !== -1 && !trimmed.startsWith('* ') && !trimmed.startsWith('- ')) {
-                var parts = trimmed.split('|');
-                current.org = normalizeText(parts[0]);
-                current.date = normalizeText(parts.slice(1).join('|'));
-                return;
-            }
-
-            if (trimmed.startsWith('* ') || trimmed.startsWith('- ')) {
-                current.lines.push({ type: 'bullet', text: normalizeText(trimmed.slice(2)) });
-                return;
-            }
-
-            if (!current.org && current.lines.length === 0) {
-                current.org = normalizeText(trimmed);
-            } else {
-                current.lines.push({ type: 'text', text: normalizeText(trimmed) });
-            }
-        });
-
-        return entries;
-    }
-
-    function parseSkillItems(lines) {
-        var skills = [];
-        var pendingLabel = '';
-
-        lines.forEach(function (rawLine) {
-            var trimmed = rawLine.trim();
-            if (!trimmed) return;
-
-            var inlineMatch = trimmed.match(/^\*\*(.+?)\*\*\s+(.+)$/);
-            if (inlineMatch) {
-                skills.push({
-                    label: normalizeText(inlineMatch[1]).replace(/:$/, ''),
-                    items: normalizeText(inlineMatch[2])
-                });
-                pendingLabel = '';
-                return;
-            }
-
-            var labelOnlyMatch = trimmed.match(/^\*\*(.+?)\*\*$/);
-            if (labelOnlyMatch) {
-                pendingLabel = normalizeText(labelOnlyMatch[1]).replace(/:$/, '');
-                return;
-            }
-
-            skills.push({
-                label: pendingLabel,
-                items: normalizeText(trimmed)
-            });
-            pendingLabel = '';
-        });
-
-        if (pendingLabel) {
-            skills.push({ label: pendingLabel, items: '' });
+    function getJsYaml() {
+        if (global.jsyaml && typeof global.jsyaml.load === 'function') return global.jsyaml;
+        if (typeof require === 'function') {
+            try {
+                var mod = require('./js-yaml.min.js');
+                if (mod && typeof mod.load === 'function') return mod;
+            } catch (_) {}
         }
-        return skills;
+        throw new Error('js-yaml library is not loaded.');
+    }
+
+    function pick(obj, key, lang) {
+        if (!obj) return '';
+        if (obj[key + '_' + lang] !== undefined) return String(obj[key + '_' + lang] || '').trim();
+        if (obj[key + '_en'] !== undefined) return String(obj[key + '_en'] || '').trim();
+        if (obj[key + '_es'] !== undefined) return String(obj[key + '_es'] || '').trim();
+        return String(obj[key] || '').trim();
     }
 
     function drawVectorIcon(doc, kind, cx, cy, rgb) {
@@ -197,6 +93,9 @@
             doc.rect(cx - 1.4, cy - 0.95, 2.8, 1.9, 'S');
             doc.line(cx - 1.4, cy - 0.95, cx, cy + 0.15);
             doc.line(cx + 1.4, cy - 0.95, cx, cy + 0.15);
+        } else if (kind === 'portfolio') {
+            doc.roundedRect(cx - 1.15, cy - 0.6, 2.3, 1.55, 0.25, 0.25, 'F');
+            doc.rect(cx - 0.55, cy - 1.05, 1.1, 0.45, 'S');
         } else if (kind === 'link') {
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(5.8);
@@ -235,13 +134,11 @@
 
                     ctx.clearRect(0, 0, size, size);
 
-                    // White outer ring
                     ctx.beginPath();
                     ctx.arc(center, center, outerR, 0, Math.PI * 2);
                     ctx.fillStyle = '#FFFFFF';
                     ctx.fill();
 
-                    // Clip and draw square-cropped photo inside
                     ctx.save();
                     ctx.beginPath();
                     ctx.arc(center, center, innerR, 0, Math.PI * 2);
@@ -266,8 +163,12 @@
         });
     }
 
-    function generateCVPdf(lang, markdownText, options) {
+    function generateCVPdf(lang, homeDataOrYaml, options) {
         var normalizedLang = lang === 'es' ? 'es' : 'en';
+        var labels = SECTION_LABELS[normalizedLang];
+        var data = typeof homeDataOrYaml === 'string'
+            ? (getJsYaml().load(homeDataOrYaml) || {})
+            : (homeDataOrYaml || {});
         var opts = options || {};
         var JsPDF = getJsPDF();
         var doc = new JsPDF({
@@ -296,22 +197,18 @@
         });
 
         function drawPageChrome(pageNum) {
-            // Left dark charcoal sidebar
             doc.setFillColor(COLORS.charcoal[0], COLORS.charcoal[1], COLORS.charcoal[2]);
             doc.rect(0, 0, sidebarWidth, pageHeight, 'F');
 
-            // Top-left yellow triangle & photo only on Page 1
             if (pageNum === 1) {
                 doc.setFillColor(COLORS.yellow[0], COLORS.yellow[1], COLORS.yellow[2]);
                 doc.triangle(0, 0, sidebarWidth, 0, 0, 72, 'F');
             }
 
-            // Left sidebar vertical timeline hairline
             doc.setDrawColor(COLORS.sidebarLine[0], COLORS.sidebarLine[1], COLORS.sidebarLine[2]);
             doc.setLineWidth(0.3);
             doc.line(sidebarLineX, pageNum === 1 ? 66 : 14, sidebarLineX, pageHeight - 12);
 
-            // Profile photo on Page 1
             if (pageNum === 1) {
                 var cx = 37;
                 var cy = 36;
@@ -344,34 +241,29 @@
                 }
             }
 
-            // Right column vertical timeline hairline (full height)
             doc.setDrawColor(COLORS.charcoal[0], COLORS.charcoal[1], COLORS.charcoal[2]);
             doc.setLineWidth(0.32);
             doc.line(mainLineX, 0, mainLineX, pageHeight);
 
-            // Bottom-right golden yellow triangle
             doc.setFillColor(COLORS.yellow[0], COLORS.yellow[1], COLORS.yellow[2]);
             doc.triangle(pageWidth, pageHeight, pageWidth - 22, pageHeight, pageWidth, pageHeight - 22, 'F');
         }
 
-        // Start Page 1
         var currentPage = 1;
         drawPageChrome(1);
 
-        // Page 1 Header Banner (right side)
+        // Page 1 Header Banner
         var bannerTop = 18;
         var bannerH = 29;
         doc.setFillColor(COLORS.bannerBg[0], COLORS.bannerBg[1], COLORS.bannerBg[2]);
         doc.rect(sidebarWidth, bannerTop, pageWidth - sidebarWidth, bannerH, 'F');
 
-        // Redraw right timeline hairline over banner and add yellow header pill
         doc.setDrawColor(COLORS.charcoal[0], COLORS.charcoal[1], COLORS.charcoal[2]);
         doc.setLineWidth(0.32);
         doc.line(mainLineX, bannerTop, mainLineX, bannerTop + bannerH);
         doc.setFillColor(COLORS.yellow[0], COLORS.yellow[1], COLORS.yellow[2]);
         doc.roundedRect(mainLineX - 1.1, bannerTop + 4.5, 2.2, 20, 1.1, 1.1, 'F');
 
-        // Name: LUIS CARLOS (dark) + EALO (yellow)
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(20.5);
         doc.setTextColor(COLORS.headingDark[0], COLORS.headingDark[1], COLORS.headingDark[2]);
@@ -381,7 +273,6 @@
         doc.setTextColor(COLORS.yellow[0], COLORS.yellow[1], COLORS.yellow[2]);
         doc.text('EALO', mainTextX + firstPartW, bannerTop + 12.5);
 
-        // Subtitle
         var subtitle = normalizedLang === 'es'
             ? 'DESARROLLADOR DE VIDEOJUEGOS  •  ESPECIALISTA VR/AR  •  ARTISTA TÉCNICO SENIOR  •  ANIMADOR 3D  •  INGENIERO DE SISTEMAS'
             : 'GAME DEVELOPER  •  VR/AR SPECIALIST  •  TECHNICAL ARTIST  •  3D ANIMATOR  •  COMPUTER ENGINEER';
@@ -414,15 +305,12 @@
 
         function drawMainSectionHeader(title, iconKind) {
             ensureMainSpace(24);
-            // Yellow vertical pill on timeline
             doc.setFillColor(COLORS.yellow[0], COLORS.yellow[1], COLORS.yellow[2]);
             doc.roundedRect(mainLineX - 1.05, y - 4.4, 2.1, 7.2, 1.05, 1.05, 'F');
 
-            // Yellow circle icon badge
             doc.circle(mainTextX + 3.2, y - 0.8, 3.1, 'F');
             drawVectorIcon(doc, iconKind, mainTextX + 3.2, y - 0.8, COLORS.headingDark);
 
-            // Section Title
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(10.8);
             doc.setTextColor(COLORS.headingDark[0], COLORS.headingDark[1], COLORS.headingDark[2]);
@@ -430,124 +318,147 @@
             y += 7.2;
         }
 
-        var sections = parseMarkdownSections(markdownText);
-        var mainSections = sections.filter(function (s) { return s.slot === 'main'; });
-        var educationSection = sections.find(function (s) { return s.kind === 'education'; });
-        var skillsSection = sections.find(function (s) { return s.kind === 'skills'; });
+        // 1. Profile
+        var profileText = data.profile ? (data.profile[normalizedLang] || data.profile.en || data.profile.es || '') : '';
+        if (profileText) {
+            drawMainSectionHeader(labels.profile, 'profile');
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(8.7);
+            doc.setTextColor(COLORS.bodyDark[0], COLORS.bodyDark[1], COLORS.bodyDark[2]);
+            var profileLines = doc.splitTextToSize(profileText.trim(), mainContentWidth);
+            profileLines.forEach(function (line) {
+                ensureMainSpace(4.5);
+                doc.text(line, mainTextX, y);
+                y += 4.05;
+            });
+            y += 5;
+        }
 
-        // Render Main Column Sections
-        mainSections.forEach(function (sec) {
-            var iconKind = sec.kind === 'profile' ? 'profile' : 'briefcase';
-            drawMainSectionHeader(sec.title, iconKind);
+        // 2. Professional Experience
+        if (Array.isArray(data.experience) && data.experience.length) {
+            drawMainSectionHeader(labels.experience, 'briefcase');
+            data.experience.forEach(function (exp, idx) {
+                var role = pick(exp, 'role', normalizedLang);
+                var company = pick(exp, 'company', normalizedLang);
+                var period = pick(exp, 'period', normalizedLang);
+                var bullets = Array.isArray(exp.bullets) ? exp.bullets : [];
 
-            if (sec.kind === 'profile') {
-                var paraBuffer = [];
-                var flushProfile = function () {
-                    if (!paraBuffer.length) return;
-                    var text = normalizeText(paraBuffer.join(' '));
-                    doc.setFont('helvetica', 'normal');
-                    doc.setFontSize(8.7);
-                    doc.setTextColor(COLORS.bodyDark[0], COLORS.bodyDark[1], COLORS.bodyDark[2]);
-                    var wrapped = doc.splitTextToSize(text, mainContentWidth);
-                    wrapped.forEach(function (line) {
-                        ensureMainSpace(4.5);
-                        doc.text(line, mainTextX, y);
-                        y += 4.05;
-                    });
-                    y += 2;
-                    paraBuffer = [];
-                };
+                ensureMainSpace(Math.min(14 + bullets.length * 4.5, 24));
 
-                sec.lines.forEach(function (rawLine) {
-                    var trimmed = rawLine.trim();
-                    if (!trimmed) flushProfile();
-                    else paraBuffer.push(trimmed);
-                });
-                flushProfile();
-                y += 3;
-                return;
-            }
-
-            // Experience / Teaching entries
-            var entries = parseEntryItems(sec.lines);
-            entries.forEach(function (entry, idx) {
-                var estimatedH = 14 + entry.lines.length * 4.5;
-                ensureMainSpace(Math.min(estimatedH, 24));
-
-                // Yellow dot on main timeline
                 doc.setFillColor(COLORS.yellow[0], COLORS.yellow[1], COLORS.yellow[2]);
                 doc.circle(mainLineX, y - 1.1, 1.15, 'F');
 
-                // Date right-aligned on first line
                 var dateWidth = 0;
-                if (entry.date) {
+                if (period) {
                     doc.setFont('helvetica', 'bold');
                     doc.setFontSize(8.2);
                     doc.setTextColor(COLORS.headingDark[0], COLORS.headingDark[1], COLORS.headingDark[2]);
-                    dateWidth = doc.getTextWidth(entry.date) + 4;
-                    doc.text(entry.date, pageWidth - mainRightMargin, y, { align: 'right' });
+                    dateWidth = doc.getTextWidth(period) + 4;
+                    doc.text(period, pageWidth - mainRightMargin, y, { align: 'right' });
                 }
 
-                // Role title (uppercase bold)
-                if (entry.title) {
+                if (role) {
                     doc.setFont('helvetica', 'bold');
                     doc.setFontSize(9.1);
                     doc.setTextColor(COLORS.headingDark[0], COLORS.headingDark[1], COLORS.headingDark[2]);
-                    var titleMaxW = mainContentWidth - dateWidth;
-                    var titleLines = doc.splitTextToSize(entry.title.toUpperCase(), titleMaxW);
+                    var titleLines = doc.splitTextToSize(role.toUpperCase(), mainContentWidth - dateWidth);
                     titleLines.forEach(function (tLine) {
                         doc.text(tLine, mainTextX, y);
                         y += 3.9;
                     });
                 }
 
-                // Organization / University (italic)
-                if (entry.org) {
+                if (company) {
                     doc.setFont('helvetica', 'italic');
                     doc.setFontSize(8.5);
                     doc.setTextColor(COLORS.mutedDark[0], COLORS.mutedDark[1], COLORS.mutedDark[2]);
-                    var orgLines = doc.splitTextToSize(entry.org, mainContentWidth);
-                    orgLines.forEach(function (oLine) {
-                        ensureMainSpace(4);
-                        doc.text(oLine, mainTextX, y);
-                        y += 3.8;
-                    });
+                    doc.text(company, mainTextX, y);
+                    y += 3.8;
                 }
 
                 y += 0.5;
 
-                // Bullets and descriptions
-                entry.lines.forEach(function (item) {
+                bullets.forEach(function (b) {
+                    var bText = typeof b === 'string' ? b : (b[normalizedLang] || b.en || b.es || '');
+                    if (!bText) return;
                     doc.setFont('helvetica', 'normal');
                     doc.setFontSize(8.4);
-                    if (item.type === 'bullet') {
-                        var bLines = doc.splitTextToSize(item.text, mainContentWidth - 4.2);
-                        ensureMainSpace(bLines.length * 3.8 + 1);
-                        doc.setTextColor(COLORS.yellow[0], COLORS.yellow[1], COLORS.yellow[2]);
-                        doc.text('•', mainTextX + 0.5, y);
-                        doc.setTextColor(COLORS.bodyDark[0], COLORS.bodyDark[1], COLORS.bodyDark[2]);
-                        bLines.forEach(function (bLine) {
-                            doc.text(bLine, mainTextX + 4.0, y);
-                            y += 3.8;
-                        });
-                    } else {
-                        var pLines = doc.splitTextToSize(item.text, mainContentWidth);
-                        ensureMainSpace(pLines.length * 3.8 + 1);
-                        doc.setTextColor(COLORS.bodyDark[0], COLORS.bodyDark[1], COLORS.bodyDark[2]);
-                        pLines.forEach(function (pLine) {
-                            doc.text(pLine, mainTextX, y);
-                            y += 3.8;
-                        });
-                    }
+                    var bLines = doc.splitTextToSize(bText.trim(), mainContentWidth - 4.2);
+                    ensureMainSpace(bLines.length * 3.8 + 1);
+                    doc.setTextColor(COLORS.yellow[0], COLORS.yellow[1], COLORS.yellow[2]);
+                    doc.text('•', mainTextX + 0.5, y);
+                    doc.setTextColor(COLORS.bodyDark[0], COLORS.bodyDark[1], COLORS.bodyDark[2]);
+                    bLines.forEach(function (bLine) {
+                        doc.text(bLine, mainTextX + 4.0, y);
+                        y += 3.8;
+                    });
                 });
 
-                if (idx < entries.length - 1) y += 3.2;
+                if (idx < data.experience.length - 1) y += 3.2;
             });
-
             y += 4;
-        });
+        }
 
-        // Helper functions for Dark Left Sidebar
+        // 3. Teaching & Research Experience
+        if (Array.isArray(data.teaching) && data.teaching.length) {
+            drawMainSectionHeader(labels.teaching, 'briefcase');
+            data.teaching.forEach(function (item, idx) {
+                var role = pick(item, 'role', normalizedLang);
+                var inst = pick(item, 'institution', normalizedLang);
+                var period = pick(item, 'period', normalizedLang);
+                var desc = pick(item, 'description', normalizedLang);
+
+                ensureMainSpace(20);
+
+                doc.setFillColor(COLORS.yellow[0], COLORS.yellow[1], COLORS.yellow[2]);
+                doc.circle(mainLineX, y - 1.1, 1.15, 'F');
+
+                var dateWidth = 0;
+                if (period) {
+                    doc.setFont('helvetica', 'bold');
+                    doc.setFontSize(8.2);
+                    doc.setTextColor(COLORS.headingDark[0], COLORS.headingDark[1], COLORS.headingDark[2]);
+                    dateWidth = doc.getTextWidth(period) + 4;
+                    doc.text(period, pageWidth - mainRightMargin, y, { align: 'right' });
+                }
+
+                if (role) {
+                    doc.setFont('helvetica', 'bold');
+                    doc.setFontSize(9.1);
+                    doc.setTextColor(COLORS.headingDark[0], COLORS.headingDark[1], COLORS.headingDark[2]);
+                    var titleLines = doc.splitTextToSize(role.toUpperCase(), mainContentWidth - dateWidth);
+                    titleLines.forEach(function (tLine) {
+                        doc.text(tLine, mainTextX, y);
+                        y += 3.9;
+                    });
+                }
+
+                if (inst) {
+                    doc.setFont('helvetica', 'italic');
+                    doc.setFontSize(8.5);
+                    doc.setTextColor(COLORS.mutedDark[0], COLORS.mutedDark[1], COLORS.mutedDark[2]);
+                    doc.text(inst, mainTextX, y);
+                    y += 3.8;
+                }
+
+                if (desc) {
+                    y += 0.5;
+                    doc.setFont('helvetica', 'normal');
+                    doc.setFontSize(8.4);
+                    doc.setTextColor(COLORS.bodyDark[0], COLORS.bodyDark[1], COLORS.bodyDark[2]);
+                    var dLines = doc.splitTextToSize(desc, mainContentWidth);
+                    ensureMainSpace(dLines.length * 3.8 + 1);
+                    dLines.forEach(function (dLine) {
+                        doc.text(dLine, mainTextX, y);
+                        y += 3.8;
+                    });
+                }
+
+                if (idx < data.teaching.length - 1) y += 3.2;
+            });
+        }
+
+        // Left Dark Sidebar
         var totalPages = doc.getNumberOfPages();
         var sy = 69;
 
@@ -581,14 +492,12 @@
         }
 
         function drawContactSection() {
-            var contactTitle = normalizedLang === 'es' ? 'CONTACTO' : 'CONTACT ME';
-            drawSidebarSectionHeader(contactTitle, 'user');
-
+            drawSidebarSectionHeader(labels.contact, 'user');
             var contactItems = [
                 { icon: 'globe', label: 'ealo.pro', url: 'https://ealo.pro' },
+                { icon: 'portfolio', label: 'ealo.pro/portfolio', url: 'https://ealo.pro/portfolio' },
                 { icon: 'mail', label: 'contact@ealo.pro', url: 'mailto:contact@ealo.pro' },
-                { icon: 'link', label: 'linkedin.com/in/luiscarlosealo', url: 'https://www.linkedin.com/in/luiscarlosealo/' },
-                { icon: 'art', label: 'ealo.artstation.com', url: 'https://ealo.artstation.com/' }
+                { icon: 'link', label: 'linkedin.com/in/luiscarlosealo', url: 'https://www.linkedin.com/in/luiscarlosealo/' }
             ];
 
             contactItems.forEach(function (item) {
@@ -607,103 +516,88 @@
             });
         }
 
-        function measureEducationHeight(sec) {
-            if (!sec) return 0;
-            var entries = parseEntryItems(sec.lines);
-            var h = 10;
-            doc.setFontSize(8.2);
-            entries.forEach(function (e) {
-                h += doc.splitTextToSize(e.title.toUpperCase(), sidebarTextWidth).length * 3.7;
-                if (e.org) h += doc.splitTextToSize(e.org, sidebarTextWidth).length * 3.6;
-                e.lines.forEach(function (l) {
-                    h += doc.splitTextToSize(l.text, sidebarTextWidth).length * 3.5;
-                });
-                h += 3.8;
-            });
-            return h;
-        }
+        function drawEducationSection(items) {
+            drawSidebarSectionHeader(labels.education, 'education');
+            items.forEach(function (edu, idx) {
+                var degree = pick(edu, 'degree', normalizedLang);
+                var inst = edu.institution || '';
+                var details = pick(edu, 'details', normalizedLang);
 
-        function drawEducationSection(sec) {
-            if (!sec) return;
-            drawSidebarSectionHeader(sec.title, 'education');
-            var entries = parseEntryItems(sec.lines);
-
-            entries.forEach(function (entry, idx) {
                 doc.setFillColor(COLORS.yellow[0], COLORS.yellow[1], COLORS.yellow[2]);
                 doc.circle(sidebarLineX, sy - 1.0, 1.0, 'F');
 
-                if (entry.title) {
+                if (degree) {
                     doc.setFont('helvetica', 'bold');
                     doc.setFontSize(8.3);
                     doc.setTextColor(COLORS.white[0], COLORS.white[1], COLORS.white[2]);
-                    var tLines = doc.splitTextToSize(entry.title.toUpperCase(), sidebarTextWidth);
+                    var tLines = doc.splitTextToSize(degree.toUpperCase(), sidebarTextWidth);
                     tLines.forEach(function (tLine) {
                         doc.text(tLine, sidebarTextX, sy);
                         sy += 3.7;
                     });
                 }
 
-                if (entry.org) {
+                if (inst) {
                     doc.setFont('helvetica', 'normal');
                     doc.setFontSize(8.1);
                     doc.setTextColor(COLORS.sidebarText[0], COLORS.sidebarText[1], COLORS.sidebarText[2]);
-                    var oLines = doc.splitTextToSize(entry.org, sidebarTextWidth);
+                    var oLines = doc.splitTextToSize(inst, sidebarTextWidth);
                     oLines.forEach(function (oLine) {
                         doc.text(oLine, sidebarTextX, sy);
                         sy += 3.55;
                     });
                 }
 
-                entry.lines.forEach(function (l) {
+                if (details) {
                     doc.setFont('helvetica', 'normal');
                     doc.setFontSize(7.6);
                     doc.setTextColor(COLORS.sidebarMuted[0], COLORS.sidebarMuted[1], COLORS.sidebarMuted[2]);
-                    var lLines = doc.splitTextToSize(l.text, sidebarTextWidth);
-                    lLines.forEach(function (line) {
-                        doc.text(line, sidebarTextX, sy);
+                    var dLines = doc.splitTextToSize(details, sidebarTextWidth);
+                    dLines.forEach(function (dLine) {
+                        doc.text(dLine, sidebarTextX, sy);
                         sy += 3.4;
                     });
-                });
+                }
 
-                if (idx < entries.length - 1) sy += 3.2;
+                if (idx < items.length - 1) sy += 3.2;
             });
         }
 
-        function measureSkillsHeight(sec) {
-            if (!sec) return 0;
-            var items = parseSkillItems(sec.lines);
+        function measureSkillsHeight(skills) {
             var h = 10;
-            doc.setFontSize(7.9);
-            items.forEach(function (skill) {
-                if (skill.label) h += 3.6;
-                if (skill.items) h += doc.splitTextToSize(skill.items, sidebarTextWidth).length * 3.5;
+            doc.setFontSize(7.8);
+            skills.forEach(function (skill) {
+                var cat = pick(skill, 'category', normalizedLang);
+                var items = pick(skill, 'items', normalizedLang);
+                if (cat) h += 3.6;
+                if (items) h += doc.splitTextToSize(items, sidebarTextWidth).length * 3.45;
                 h += 2.6;
             });
             return h;
         }
 
-        function drawSkillsSection(sec) {
-            if (!sec) return;
-            drawSidebarSectionHeader(sec.title, 'skills');
-            var skills = parseSkillItems(sec.lines);
-
+        function drawSkillsSection(skills) {
+            drawSidebarSectionHeader(labels.skills, 'skills');
             skills.forEach(function (skill, idx) {
+                var cat = pick(skill, 'category', normalizedLang);
+                var items = pick(skill, 'items', normalizedLang);
+
                 doc.setFillColor(COLORS.yellow[0], COLORS.yellow[1], COLORS.yellow[2]);
                 doc.circle(sidebarLineX, sy - 0.9, 1.0, 'F');
 
-                if (skill.label) {
+                if (cat) {
                     doc.setFont('helvetica', 'bold');
                     doc.setFontSize(8.1);
                     doc.setTextColor(COLORS.white[0], COLORS.white[1], COLORS.white[2]);
-                    doc.text(skill.label.toUpperCase(), sidebarTextX, sy);
+                    doc.text(cat.toUpperCase(), sidebarTextX, sy);
                     sy += 3.6;
                 }
 
-                if (skill.items) {
+                if (items) {
                     doc.setFont('helvetica', 'normal');
                     doc.setFontSize(7.8);
                     doc.setTextColor(COLORS.sidebarText[0], COLORS.sidebarText[1], COLORS.sidebarText[2]);
-                    var sLines = doc.splitTextToSize(skill.items, sidebarTextWidth);
+                    var sLines = doc.splitTextToSize(items, sidebarTextWidth);
                     sLines.forEach(function (sLine) {
                         doc.text(sLine, sidebarTextX, sy);
                         sy += 3.45;
@@ -714,21 +608,20 @@
             });
         }
 
-        // Draw Sidebar on Page 1 (and distribute to Page 2 if needed)
         doc.setPage(1);
         sy = 69;
         drawContactSection();
 
-        if (educationSection) {
+        if (Array.isArray(data.education) && data.education.length) {
             drawSidebarDivider();
-            drawEducationSection(educationSection);
+            drawEducationSection(data.education);
         }
 
-        if (skillsSection) {
-            var skillsNeeded = measureSkillsHeight(skillsSection) + 8;
+        if (Array.isArray(data.skills) && data.skills.length) {
+            var skillsNeeded = measureSkillsHeight(data.skills) + 8;
             if (totalPages === 1 && sy + skillsNeeded <= pageHeight - 12) {
                 drawSidebarDivider();
-                drawSkillsSection(skillsSection);
+                drawSkillsSection(data.skills);
             } else {
                 if (totalPages < 2) {
                     doc.addPage();
@@ -737,11 +630,10 @@
                 }
                 doc.setPage(2);
                 sy = 20;
-                drawSkillsSection(skillsSection);
+                drawSkillsSection(data.skills);
             }
         }
 
-        // Subtle page indicator in white column footer when multi-page
         if (totalPages > 1) {
             for (var p = 1; p <= totalPages; p++) {
                 doc.setPage(p);
@@ -775,22 +667,21 @@
             if (icon) icon.className = 'fa-solid fa-spinner fa-spin text-brand';
             if (labelEl) labelEl.textContent = lang === 'es' ? 'Generando PDF...' : 'Generating PDF...';
 
-            var mdPath = lang === 'es' ? 'content/es/home.md' : 'content/home.md';
             var results = await Promise.all([
-                fetch(mdPath, { cache: 'no-store' }),
+                fetch('content/home.yml', { cache: 'no-store' }),
                 loadProfileImageDataUrl('media/profile.jpg')
             ]);
 
             var response = results[0];
             var profileImage = results[1];
-            if (!response.ok) throw new Error('Could not load ' + mdPath);
-            var markdown = await response.text();
+            if (!response.ok) throw new Error('Could not load content/home.yml');
+            var yamlText = await response.text();
+            var homeData = getJsYaml().load(yamlText) || {};
 
-            var pdfResult = generateCVPdf(lang, markdown, { profileImage: profileImage });
+            var pdfResult = generateCVPdf(lang, homeData, { profileImage: profileImage });
             pdfResult.doc.save(pdfResult.filename);
         } catch (err) {
             console.error('Error generating CV PDF:', err);
-            window.open('assets/CV_Luis_Carlos_Ealo.pdf', '_blank');
         } finally {
             if (btn) btn.disabled = false;
             if (icon) icon.className = originalIconClass;
@@ -803,9 +694,7 @@
 
     if (typeof module !== 'undefined' && module.exports) {
         module.exports = {
-            generateCVPdf: generateCVPdf,
-            parseMarkdownSections: parseMarkdownSections,
-            normalizeText: normalizeText
+            generateCVPdf: generateCVPdf
         };
     }
 })(typeof window !== 'undefined' ? window : globalThis);

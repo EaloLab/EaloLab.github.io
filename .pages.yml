@@ -5,23 +5,487 @@ media:
     output: media
     categories: [image, video]
 
-  - name: cv
-    label: Documentos y CV
-    input: assets
-    output: assets
-    extensions: [pdf]
-
 content:
-  - name: content-es
-    label: Contenido (Español)
-    type: collection
-    path: content/es
-    subfolders: false
-    format: code
+  - name: home
+    label: Inicio y CV
+    type: file
+    path: content/home.yml
+    format: yaml
+    fields:
+      - name: profile
+        label: Perfil Profesional
+        type: object
+        fields:
+          - name: es
+            label: Español
+            type: text
+          - name: en
+            label: English
+            type: text
+      - name: skills
+        label: Habilidades
+        type: object
+        list: true
+        fields:
+          - name: category_es
+            label: Categoría (ES)
+            type: string
+          - name: category_en
+            label: Category (EN)
+            type: string
+          - name: items_es
+            label: Lista (ES)
+            type: string
+          - name: items_en
+            label: Items (EN)
+            type: string
+      - name: education
+        label: Educación
+        type: object
+        list: true
+        fields:
+          - name: degree_es
+            label: Título (ES)
+            type: string
+          - name: degree_en
+            label: Degree (EN)
+            type: string
+          - name: institution
+            label: Institución
+            type: string
+          - name: details_es
+            label: Detalles (ES)
+            type: text
+          - name: details_en
+            label: Details (EN)
+            type: text
+      - name: experience
+        label: Experiencia Profesional
+        type: object
+        list: true
+        fields:
+          - name: role_es
+            label: Cargo (ES)
+            type: string
+          - name: role_en
+            label: Role (EN)
+            type: string
+          - name: company_es
+            label: Empresa (ES)
+            type: string
+          - name: company_en
+            label: Company (EN)
+            type: string
+          - name: period_es
+            label: Periodo (ES)
+            type: string
+          - name: period_en
+            label: Period (EN)
+            type: string
+          - name: bullets
+            label: Logros / Responsabilidades
+            type: object
+            list: true
+            fields:
+              - name: es
+                label: Español
+                type: text
+              - name: en
+                label: English
+                type: text
+      - name: teaching
+        label: Experiencia Docente e Investigativa
+        type: object
+        list: true
+        fields:
+          - name: role_es
+            label: Cargo (ES)
+            type: string
+          - name: role_en
+            label: Role (EN)
+            type: string
+          - name: institution_es
+            label: Institución (ES)
+            type: string
+          - name: institution_en
+            label: Institution (EN)
+            type: string
+          - name: period_es
+            label: Periodo (ES)
+            type: string
+          - name: period_en
+            label: Period (EN)
+            type: string
+          - name: description_es
+            label: Descripción (ES)
+            type: text
+          - name: description_en
+            label: Description (EN)
+            type: text
+      - name: freelance
+        label: Experiencia Freelance (Solo Web)
+        type: object
+        fields:
+          - name: author
+            label: Autor
+            type: string
+          - name: reviews
+            label: Reseñas
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Proyecto
+                type: string
+              - name: meta
+                label: Calificación y Fechas
+                type: string
+              - name: quote
+                label: Testimonio
+                type: text
 
-  - name: content-en
-    label: Content (English)
-    type: collection
-    path: content
-    subfolders: false
-    format: code
+  - name: portfolio
+    label: Portafolio
+    type: file
+    path: content/portfolio.yml
+    format: yaml
+    fields:
+      - name: sections
+        label: Secciones
+        type: object
+        list: true
+        fields:
+          - name: title_es
+            label: Título Sección (ES)
+            type: string
+          - name: title_en
+            label: Section Title (EN)
+            type: string
+          - name: items
+            label: Proyectos / Tarjetas
+            type: object
+            list: true
+            fields:
+              - name: title_es
+                label: Título (ES)
+                type: string
+              - name: title_en
+                label: Title (EN)
+                type: string
+              - name: description_es
+                label: Descripción (ES)
+                type: text
+              - name: description_en
+                label: Description (EN)
+                type: text
+              - name: images
+                label: Imágenes
+                type: object
+                list: true
+                fields:
+                  - name: src
+                    label: Imagen
+                    type: image
+                    options:
+                      media: media
+                  - name: alt_es
+                    label: Texto Alt (ES)
+                    type: string
+                  - name: alt_en
+                    label: Alt Text (EN)
+                    type: string
+                  - name: zoomable
+                    label: Permitir Zoom (Documento)
+                    type: boolean
+              - name: embeds
+                label: Videos / Embeds (URL de YouTube, Instagram, LinkedIn o SoundCloud)
+                type: object
+                list: true
+                fields:
+                  - name: url
+                    label: URL del video o embed
+                    type: string
+              - name: stacked_buttons
+                label: Botones grandes apilados
+                type: boolean
+              - name: links
+                label: Botones / Enlaces
+                type: object
+                list: true
+                fields:
+                  - name: label_es
+                    label: Texto Botón (ES)
+                    type: string
+                  - name: label_en
+                    label: Button Label (EN)
+                    type: string
+                  - name: url
+                    label: URL
+                    type: string
+                  - name: highlight
+                    label: Resaltar en naranja
+                    type: boolean
+
+  - name: media_page
+    label: Media
+    type: file
+    path: content/media.yml
+    format: yaml
+    fields:
+      - name: sections
+        label: Secciones
+        type: object
+        list: true
+        fields:
+          - name: title_es
+            label: Título Sección (ES)
+            type: string
+          - name: title_en
+            label: Section Title (EN)
+            type: string
+          - name: items
+            label: Publicaciones / Tarjetas
+            type: object
+            list: true
+            fields:
+              - name: title_es
+                label: Título (ES)
+                type: string
+              - name: title_en
+                label: Title (EN)
+                type: string
+              - name: description_es
+                label: Descripción (ES)
+                type: text
+              - name: description_en
+                label: Description (EN)
+                type: text
+              - name: images
+                label: Imágenes
+                type: object
+                list: true
+                fields:
+                  - name: src
+                    label: Imagen
+                    type: image
+                    options:
+                      media: media
+                  - name: alt_es
+                    label: Texto Alt (ES)
+                    type: string
+                  - name: alt_en
+                    label: Alt Text (EN)
+                    type: string
+                  - name: zoomable
+                    label: Permitir Zoom (Documento)
+                    type: boolean
+              - name: embeds
+                label: Videos / Embeds (URL de YouTube, Instagram, LinkedIn o SoundCloud)
+                type: object
+                list: true
+                fields:
+                  - name: url
+                    label: URL del video o embed
+                    type: string
+              - name: links
+                label: Botones / Enlaces
+                type: object
+                list: true
+                fields:
+                  - name: label_es
+                    label: Texto Botón (ES)
+                    type: string
+                  - name: label_en
+                    label: Button Label (EN)
+                    type: string
+                  - name: url
+                    label: URL
+                    type: string
+                  - name: highlight
+                    label: Resaltar en naranja
+                    type: boolean
+
+  - name: academic
+    label: Académico
+    type: file
+    path: content/academic.yml
+    format: yaml
+    fields:
+      - name: sections
+        label: Secciones
+        type: object
+        list: true
+        fields:
+          - name: title_es
+            label: Título Sección (ES)
+            type: string
+          - name: title_en
+            label: Section Title (EN)
+            type: string
+          - name: items
+            label: Elementos / Cursos
+            type: object
+            list: true
+            fields:
+              - name: title_es
+                label: Título (ES)
+                type: string
+              - name: title_en
+                label: Title (EN)
+                type: string
+              - name: subtitle_es
+                label: Subtítulo destacado (ES)
+                type: string
+              - name: subtitle_en
+                label: Highlighted Subtitle (EN)
+                type: string
+              - name: description_es
+                label: Descripción (ES)
+                type: text
+              - name: description_en
+                label: Description (EN)
+                type: text
+              - name: images
+                label: Imágenes
+                type: object
+                list: true
+                fields:
+                  - name: src
+                    label: Imagen
+                    type: image
+                    options:
+                      media: media
+                  - name: alt_es
+                    label: Texto Alt (ES)
+                    type: string
+                  - name: alt_en
+                    label: Alt Text (EN)
+                    type: string
+                  - name: zoomable
+                    label: Permitir Zoom (Documento)
+                    type: boolean
+              - name: stacked_buttons
+                label: Botones grandes apilados
+                type: boolean
+              - name: links
+                label: Botones / Enlaces
+                type: object
+                list: true
+                fields:
+                  - name: label_es
+                    label: Texto Botón (ES)
+                    type: string
+                  - name: label_en
+                    label: Button Label (EN)
+                    type: string
+                  - name: url
+                    label: URL
+                    type: string
+
+  - name: store
+    label: Tienda
+    type: file
+    path: content/store.yml
+    format: yaml
+    fields:
+      - name: sections
+        label: Secciones
+        type: object
+        list: true
+        fields:
+          - name: title_es
+            label: Título Sección (ES)
+            type: string
+          - name: title_en
+            label: Section Title (EN)
+            type: string
+          - name: items
+            label: Productos / Tiendas
+            type: object
+            list: true
+            fields:
+              - name: title_es
+                label: Título (ES)
+                type: string
+              - name: title_en
+                label: Title (EN)
+                type: string
+              - name: description_es
+                label: Descripción (ES)
+                type: text
+              - name: description_en
+                label: Description (EN)
+                type: text
+              - name: images
+                label: Imágenes
+                type: object
+                list: true
+                fields:
+                  - name: src
+                    label: Imagen
+                    type: image
+                    options:
+                      media: media
+                  - name: alt_es
+                    label: Texto Alt (ES)
+                    type: string
+                  - name: alt_en
+                    label: Alt Text (EN)
+                    type: string
+              - name: links
+                label: Botones / Enlaces
+                type: object
+                list: true
+                fields:
+                  - name: label_es
+                    label: Texto Botón (ES)
+                    type: string
+                  - name: label_en
+                    label: Button Label (EN)
+                    type: string
+                  - name: url
+                    label: URL
+                    type: string
+
+  - name: lab
+    label: Lab
+    type: file
+    path: content/lab.yml
+    format: yaml
+    fields:
+      - name: sections
+        label: Secciones
+        type: object
+        list: true
+        fields:
+          - name: title_es
+            label: Título Sección (ES)
+            type: string
+          - name: title_en
+            label: Section Title (EN)
+            type: string
+          - name: items
+            label: Experimentos
+            type: object
+            list: true
+            fields:
+              - name: title_es
+                label: Título (ES)
+                type: string
+              - name: title_en
+                label: Title (EN)
+                type: string
+              - name: description_es
+                label: Descripción (ES)
+                type: text
+              - name: description_en
+                label: Description (EN)
+                type: text
+              - name: embeds
+                label: Audios / Videos (URL)
+                type: object
+                list: true
+                fields:
+                  - name: url
+                    label: URL del embed
+                    type: string

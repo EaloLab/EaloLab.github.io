@@ -1,0 +1,45 @@
+sections:
+  - title_es: "Assets Digitales y Plantillas"
+    title_en: "Digital Assets & Templates"
+    items:
+      - title_es: "Envato Elements"
+        title_en: "Envato Elements"
+        description_es: "Una colección seleccionada de mi stock footage, motion graphics y assets de video de alta calidad disponibles para descarga directa en Envato Elements."
+        description_en: "A curated collection of my high-quality stock footage, motion graphics, and video assets available for direct download on Envato Elements."
+        images:
+          - src: "media/Elements.png"
+            alt_es: "Envato Elements"
+            alt_en: "Envato Elements"
+            zoomable: false
+        links:
+          - label_es: "Ver Portafolio en Envato"
+            label_en: "View Envato Portfolio"
+            url: "https://elements.envato.com/es/user/EALO/stock-video"
+
+      - title_es: "Tienda Pond5"
+        title_en: "Pond5 Store"
+        description_es: "Plantillas especializadas de After Effects y elementos profesionales de stock media creados para editores de video, estudios y motion designers."
+        description_en: "Specialized After Effects templates and professional stock media elements crafted for video editors, studios, and motion designers."
+        images:
+          - src: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            alt_es: "Pond5"
+            alt_en: "Pond5"
+            zoomable: false
+        links:
+          - label_es: "Visitar Pond5"
+            label_en: "Visit Pond5"
+            url: "https://www.pond5.com/artist/EALO_Animation"
+
+      - title_es: "Portafolio en VideoHive"
+        title_en: "VideoHive Portfolio"
+        description_es: "Explora mis animaciones premium, proyectos de After Effects y plantillas de video listas para integrarse en tus proyectos comerciales y producciones audiovisuales."
+        description_en: "Check out my premium animations, After Effects projects, and video templates ready to be integrated into your commercial projects and video productions."
+        images:
+          - src: "media/Envato.png"
+            alt_es: "Portafolio VideoHive"
+            alt_en: "VideoHive Portfolio"
+            zoomable: false
+        links:
+          - label_es: "Visitar VideoHive"
+            label_en: "Visit VideoHive"
+            url: "https://videohive.net/user/ealo/portfolio"

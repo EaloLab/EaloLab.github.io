@@ -1,0 +1,110 @@
+sections:
+  - title_es: "Investigación y Publicaciones"
+    title_en: "Research & Publications"
+    items:
+      - title_es: "Univerzoom: Tesis de Maestría"
+        title_en: "Univerzoom: Master's Thesis"
+        subtitle_es: "Univerzoom: una propuesta narrativa en realidad aumentada para la divulgación de la ciencia en temas de astrofísica."
+        subtitle_en: "Univerzoom: una propuesta narrativa en realidad aumentada para la divulgación de la ciencia en temas de astrofísica."
+        description_es: "Publicación oficial de mi tesis de maestría en la Universidad de Antioquia, centrada en el uso de la Realidad Aumentada como herramienta narrativa para la divulgación de la astrofísica."
+        description_en: "Official publication of my Master's degree thesis at Universidad de Antioquia, focusing on using Augmented Reality as a narrative tool for astrophysics outreach."
+        images:
+          - src: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            alt_es: "Tesis Univerzoom"
+            alt_en: "Univerzoom Thesis"
+            zoomable: false
+        links:
+          - label_es: "Leer Publicación"
+            label_en: "Read Publication"
+            url: "https://bibliotecadigital.udea.edu.co/entities/publication/8c685889-bdaa-45a2-ad9a-881cfe749628"
+
+      - title_es: "Univerzoom: Artículo de Investigación"
+        title_en: "Univerzoom: Research Article"
+        subtitle_es: "Elementos conceptuales y tecnológicos para la creación de Univerzoom."
+        subtitle_en: "Elementos conceptuales y tecnológicos para la creación de Univerzoom."
+        description_es: "Artículo académico publicado en la revista Kepes que detalla los elementos tecnológicos y el marco conceptual detrás del proyecto de Realidad Aumentada Univerzoom."
+        description_en: "Academic article published in the Kepes Journal detailing the technological elements and conceptual framework behind the Univerzoom AR project."
+        images:
+          - src: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            alt_es: "Artículo de Investigación"
+            alt_en: "Research Article"
+            zoomable: false
+        links:
+          - label_es: "Leer Artículo"
+            label_en: "Read Article"
+            url: "https://revistasojs.ucaldas.edu.co/index.php/kepes/article/view/9734"
+
+      - title_es: "Perfiles de Investigador"
+        title_en: "Researcher Profiles"
+        description_es: "Accede a mi historial académico oficial, citas y publicaciones evaluadas por pares en las principales bases de datos científicas."
+        description_en: "Access my official academic track record, citations, and peer-reviewed publications across the primary scientific databases."
+        stacked_buttons: true
+        links:
+          - label_es: "Google Scholar"
+            label_en: "Google Scholar"
+            url: "https://scholar.google.com/citations?user=LrbZwOAAAAAJ&hl=es"
+          - label_es: "ORCID"
+            label_en: "ORCID"
+            url: "https://orcid.org/0000-0003-0734-7333"
+          - label_es: "CvLAC - RG"
+            label_en: "CvLAC - RG"
+            url: "https://scienti.minciencias.gov.co/cvlac/visualizador/generarCurriculoCv.do?cod_rh=0001685053"
+
+  - title_es: "Cursos Universitarios"
+    title_en: "University Courses"
+    items:
+      - title_es: "Cátedra Unreal Engine"
+        title_en: "Cátedra Unreal Engine"
+        description_es: "Materiales y recursos del curso de nivel de maestría en Computación Gráfica utilizando Unreal Engine."
+        description_en: "Course materials and resources for the Master's level class in Computer Graphics using Unreal Engine."
+        images:
+          - src: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            alt_es: "Unreal Engine"
+            alt_en: "Unreal Engine"
+            zoomable: false
+        links:
+          - label_es: "Visitar Sitio del Curso"
+            label_en: "Visit Course Site"
+            url: "https://ealo3d.github.io/Web_UnrealEngine/"
+
+      - title_es: "Computación Gráfica"
+        title_en: "Computación Gráfica"
+        description_es: "Sitio oficial del curso de Computación Gráfica. Abarca pipelines de renderizado, shaders, fundamentos matemáticos y gráficos en tiempo real."
+        description_en: "Official site for the Computer Graphics course. Covers rendering pipelines, shaders, mathematical foundations, and real-time graphics."
+        images:
+          - src: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            alt_es: "Computación Gráfica"
+            alt_en: "Computer Graphics"
+            zoomable: false
+        links:
+          - label_es: "Visitar Sitio del Curso"
+            label_en: "Visit Course Site"
+            url: "https://sites.google.com/view/ealo-cg/home"
+
+      - title_es: "Lenguajes de Programación"
+        title_en: "Lenguajes de Programación"
+        description_es: "Sitio oficial del curso de Lenguajes de Programación, enfocado en fundamentos de desarrollo de videojuegos, sintaxis y lógica."
+        description_en: "Official site for the Programming Languages course, focusing on game development foundations, syntax, and logic."
+        images:
+          - src: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            alt_es: "Lenguajes de Programación"
+            alt_en: "Programming Languages"
+            zoomable: false
+        links:
+          - label_es: "Visitar Sitio del Curso"
+            label_en: "Visit Course Site"
+            url: "https://sites.google.com/view/ealo-lp/home"
+
+      - title_es: "Diseño Computacional"
+        title_en: "Diseño Computacional"
+        description_es: "Sitio oficial del curso de Diseño Computacional. Incluye el programa del curso, recursos educativos y guías de estudio semanales."
+        description_en: "Official site for the Computational Design course. Includes the syllabus, educational resources, and weekly study guides."
+        images:
+          - src: "https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            alt_es: "Diseño Computacional"
+            alt_en: "Computational Design"
+            zoomable: false
+        links:
+          - label_es: "Visitar Sitio del Curso"
+            label_en: "Visit Course Site"
+            url: "https://sites.google.com/view/ealo-cd/home"

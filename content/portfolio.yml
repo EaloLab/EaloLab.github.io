@@ -1,0 +1,62 @@
+sections:
+  - title_es: "Juegos Publicados"
+    title_en: "Published Games"
+    items:
+      - title_es: "Univerzoom: Misión al Universo"
+        title_en: "Univerzoom: Misión al Universo"
+        description_es: "Un juego educativo de Realidad Aumentada para la divulgación científica en astrofísica, desarrollado como parte de una investigación audiovisual avanzada."
+        description_en: "An educational Augmented Reality game for scientific communication in astrophysics, developed as part of advanced audiovisual research."
+        embeds:
+          - url: "https://www.youtube.com/embed/-QtY9pTvlg0?modestbranding=1&rel=0&iv_load_policy=3"
+        links:
+          - label_es: "Descargar en Google Play"
+            label_en: "Download on Google Play"
+            url: "https://play.google.com/store/apps/details?id=com.EALOAnimation.Univerzoom"
+            highlight: true
+
+      - title_es: "Puzzle Runner"
+        title_en: "Puzzle Runner"
+        description_es: "Una experiencia interactiva de puzles para dispositivos móviles que combina mecánicas dinámicas con pipelines optimizados de arte técnico."
+        description_en: "An interactive mobile puzzle experience blending fast-paced mechanics with optimized technical art pipelines."
+        embeds:
+          - url: "https://www.youtube.com/embed/_5B-jm2Qm9w?modestbranding=1&rel=0&iv_load_policy=3"
+        links:
+          - label_es: "Descargar en Google Play"
+            label_en: "Download on Google Play"
+            url: "https://play.google.com/store/apps/details?id=com.EaloInteractive.PuzzleRunner&pli=1"
+            highlight: true
+
+  - title_es: "Arte Técnico y Showcase 3D"
+    title_en: "Technical Art and 3D Showcase"
+    items:
+      - title_es: "Showreel de Arte Técnico"
+        title_en: "Technical Art Showreel"
+        description_es: "Parte de mi trabajo como Artista Técnico en PolygonUs. Mi labor en estos proyectos incluye: integración de assets en Unity y Unreal Engine, desarrollo de shaders, VFX y partículas, animaciones, iluminación y posprocesamiento."
+        description_en: "Some of my work as a Technical Artist at PolygonUs. My work in this projects include: Unity-Unreal Engine Asset Integration, Shader development, VFX and particles, Animations, Lighting and post-processing."
+        embeds:
+          - url: "https://www.youtube.com/embed/4ePD8apeZhc?modestbranding=1&rel=0&iv_load_policy=3"
+
+      - title_es: "Experiencia KFC en Roblox: Hub Interactivo y Minijuegos"
+        title_en: "KFC Roblox Experience: Interactive Hub & Minigames"
+        description_es: "Desarrollo de una experiencia de marca en Roblox diseñada para impulsar la retención de jugadores. Incluye un amplio hub interactivo con coleccionables ocultos y tres modos jugables distintos: Fútbol, Carrera de Obstáculos (Obby) y Simulador de Cocina."
+        description_en: "Developed a branded Roblox experience designed to drive player retention. Features an expansive hub world with hidden collectibles and three distinct playable modes: Football, Obstacle Course (Obby), and a Cooking Simulator."
+        embeds:
+          - url: "https://www.youtube.com/embed/-eMxNHhHk0E?si=hvDFJ3zmF0eG1Eub"
+
+  - title_es: "Galería Completa"
+    title_en: "Full Gallery"
+    items:
+      - title_es: "Explorar Más Trabajo"
+        title_en: "Explore More Work"
+        description_es: "¿Quieres explorar mi colección completa de VFX en tiempo real, animaciones 3D, arte y creaciones multimedia? Visita mi perfil oficial de ArtStation para ver desgloses técnicos detallados, wireframes y renders en alta resolución."
+        description_en: "Want to explore my complete collection of real-time VFX, 3D animations, Arts, and Multimedia Creations? Visit my official ArtStation profile for detailed technical breakdowns, wireframes, and high-resolution renders."
+        images:
+          - src: "media/portfoliocollage.png"
+            alt_es: "Portafolio de ArtStation"
+            alt_en: "ArtStation Portfolio"
+            zoomable: false
+        stacked_buttons: true
+        links:
+          - label_es: "Visitar Perfil de ArtStation"
+            label_en: "Visit ArtStation Profile"
+            url: "https://ealo.artstation.com/"
