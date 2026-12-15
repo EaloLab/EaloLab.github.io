@@ -184,7 +184,17 @@ content:
                 list: true
                 fields:
                   - name: src
-                    label: Imagen
+                    label: Imagen (ambos idiomas)
+                    type: image
+                    options:
+                      media: media
+                  - name: src_es
+                    label: Imagen Español (opcional)
+                    type: image
+                    options:
+                      media: media
+                  - name: src_en
+                    label: Imagen English (opcional)
                     type: image
                     options:
                       media: media
@@ -266,7 +276,17 @@ content:
                 list: true
                 fields:
                   - name: src
-                    label: Imagen
+                    label: Imagen (ambos idiomas)
+                    type: image
+                    options:
+                      media: media
+                  - name: src_es
+                    label: Imagen Español (opcional)
+                    type: image
+                    options:
+                      media: media
+                  - name: src_en
+                    label: Imagen English (opcional)
                     type: image
                     options:
                       media: media
@@ -351,7 +371,17 @@ content:
                 list: true
                 fields:
                   - name: src
-                    label: Imagen
+                    label: Imagen (ambos idiomas)
+                    type: image
+                    options:
+                      media: media
+                  - name: src_es
+                    label: Imagen Español (opcional)
+                    type: image
+                    options:
+                      media: media
+                  - name: src_en
+                    label: Imagen English (opcional)
                     type: image
                     options:
                       media: media

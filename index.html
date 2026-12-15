@@ -10,10 +10,10 @@
     <!-- Todo se sirve desde este mismo dominio: sin CDNs, sin FOUC. CSS generado con `npm run build` -->
     <link rel="preload" href="assets/fonts/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261214">
     <script src="assets/js/js-yaml.min.js"></script>
     <script src="assets/js/jspdf.umd.min.js"></script>
-    <script src="assets/js/cv-generator.js"></script>
+    <script src="assets/js/cv-generator.js?v=20261214"></script>
 </head>
 <body class="font-sans antialiased overflow-x-hidden">
 
@@ -549,9 +549,10 @@
 
                     if (Array.isArray(item.images)) {
                         item.images.forEach(imgData => {
-                            if (!imgData || !imgData.src) return;
+                            const imgSrc = pick(imgData, 'src', lang);
+                            if (!imgData || !imgSrc) return;
                             const img = document.createElement('img');
-                            img.src = imgData.src;
+                            img.src = imgSrc;
                             img.alt = pick(imgData, 'alt', lang) || pick(item, 'title', lang);
                             img.className = 'w-full h-52 object-cover rounded-xl my-3 border border-white/10 shadow-inner transition-all duration-300';
                             if (imgData.zoomable) {

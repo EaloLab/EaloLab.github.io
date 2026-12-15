@@ -36,16 +36,6 @@ sections:
         embeds:
           - url: "https://www.youtube.com/embed/4ePD8apeZhc?modestbranding=1&rel=0&iv_load_policy=3"
 
-      - title_es: "Experiencia KFC en Roblox: Hub Interactivo y Minijuegos"
-        title_en: "KFC Roblox Experience: Interactive Hub & Minigames"
-        description_es: "Desarrollo de una experiencia de marca en Roblox diseñada para impulsar la retención de jugadores. Incluye un amplio hub interactivo con coleccionables ocultos y tres modos jugables distintos: Fútbol, Carrera de Obstáculos (Obby) y Simulador de Cocina."
-        description_en: "Developed a branded Roblox experience designed to drive player retention. Features an expansive hub world with hidden collectibles and three distinct playable modes: Football, Obstacle Course (Obby), and a Cooking Simulator."
-        embeds:
-          - url: "https://www.youtube.com/embed/-eMxNHhHk0E?si=hvDFJ3zmF0eG1Eub"
-
-  - title_es: "Galería Completa"
-    title_en: "Full Gallery"
-    items:
       - title_es: "Explorar Más Trabajo"
         title_en: "Explore More Work"
         description_es: "¿Quieres explorar mi colección completa de VFX en tiempo real, animaciones 3D, arte y creaciones multimedia? Visita mi perfil oficial de ArtStation para ver desgloses técnicos detallados, wireframes y renders en alta resolución."
@@ -60,3 +50,29 @@ sections:
           - label_es: "Visitar Perfil de ArtStation"
             label_en: "Visit ArtStation Profile"
             url: "https://ealo.artstation.com/"
+
+      - title_es: "Experiencia KFC en Roblox: Hub Interactivo y Minijuegos"
+        title_en: "KFC Roblox Experience: Interactive Hub & Minigames"
+        description_es: "Desarrollo de una experiencia de marca en Roblox diseñada para impulsar la retención de jugadores. Incluye un amplio hub interactivo con coleccionables ocultos y tres modos jugables distintos: Fútbol, Carrera de Obstáculos (Obby) y Simulador de Cocina."
+        description_en: "Developed a branded Roblox experience designed to drive player retention. Features an expansive hub world with hidden collectibles and three distinct playable modes: Football, Obstacle Course (Obby), and a Cooking Simulator."
+        embeds:
+          - url: "https://www.youtube.com/embed/-eMxNHhHk0E?si=hvDFJ3zmF0eG1Eub"
+
+  - title_es: "Apps"
+    title_en: "Apps"
+    items:
+      - title_es: "Argo: Patrimonio y Finanzas"
+        title_en: "Argo: Wealth & Portfolio"
+        description_es: "Aplicación de finanzas personales, patrimonio neto y portafolio de inversiones con soporte multimoneda en vivo y presupuestos. Funciona con arquitectura offline-first y sincronización automática entre Web, Android e iPhone."
+        description_en: "Personal finance, net worth, and investment portfolio app featuring live multi-currency tracking and budgets. Built with an offline-first architecture and automatic sync across Web, Android, and iPhone."
+        images:
+          - src_es: "media/ArgoApp.png"
+            src_en: "media/ArgoApp_en.jpg"
+            alt_es: "Argo: Patrimonio y Finanzas"
+            alt_en: "Argo: Wealth & Portfolio"
+            zoomable: false
+        links:
+          - label_es: "Visitar Sitio Oficial"
+            label_en: "Visit Official Website"
+            url: "https://argoapp.app/"
+            highlight: true
