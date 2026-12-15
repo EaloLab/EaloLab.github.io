@@ -653,19 +653,28 @@
     }
 
     async function downloadGeneratedCV() {
-        var btn = document.getElementById('download-cv-btn');
-        var icon = document.getElementById('download-cv-icon');
-        var labelEl = btn ? btn.querySelector('[data-i18n="downloadCv"]') : null;
+        var buttons = Array.prototype.slice.call(document.querySelectorAll('.download-cv-btn'));
         var lang = typeof global.getCurrentLanguage === 'function'
             ? global.getCurrentLanguage()
             : (document.documentElement.lang === 'es' ? 'es' : 'en');
-        var originalLabel = labelEl ? labelEl.textContent : '';
-        var originalIconClass = icon ? icon.className : '';
+        var states = buttons.map(function (btn) {
+            var icon = btn.querySelector('.download-cv-icon');
+            var labelEl = btn.querySelector('[data-i18n="downloadCv"]');
+            return {
+                btn: btn,
+                icon: icon,
+                labelEl: labelEl,
+                originalLabel: labelEl ? labelEl.textContent : '',
+                originalIconClass: icon ? icon.className : ''
+            };
+        });
 
         try {
-            if (btn) btn.disabled = true;
-            if (icon) icon.className = 'fa-solid fa-spinner fa-spin text-brand';
-            if (labelEl) labelEl.textContent = lang === 'es' ? 'Generando PDF...' : 'Generating PDF...';
+            states.forEach(function (st) {
+                st.btn.disabled = true;
+                if (st.icon) st.icon.className = 'download-cv-icon fa-solid fa-spinner fa-spin text-brand';
+                if (st.labelEl) st.labelEl.textContent = lang === 'es' ? 'Generando PDF...' : 'Generating PDF...';
+            });
 
             var results = await Promise.all([
                 fetch('content/home.yml', { cache: 'no-store' }),
@@ -683,9 +692,11 @@
         } catch (err) {
             console.error('Error generating CV PDF:', err);
         } finally {
-            if (btn) btn.disabled = false;
-            if (icon) icon.className = originalIconClass;
-            if (labelEl) labelEl.textContent = originalLabel;
+            states.forEach(function (st) {
+                st.btn.disabled = false;
+                if (st.icon) st.icon.className = st.originalIconClass;
+                if (st.labelEl) st.labelEl.textContent = st.originalLabel;
+            });
         }
     }
 

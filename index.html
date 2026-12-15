@@ -29,19 +29,25 @@
             <a href="/store" onclick="event.preventDefault(); loadSection('store')" class="text-sm font-semibold text-gray-400 hover:text-white transition-colors nav-btn" data-slug="store" data-i18n="navStore">STORE</a>
             <a href="/lab" onclick="event.preventDefault(); loadSection('lab')" class="text-sm font-semibold text-gray-400 hover:text-white transition-colors nav-btn" data-slug="lab" data-i18n="navLab">LAB</a>
         </div>
-        <div class="flex items-center gap-5">
-            <div class="flex items-center gap-1 bg-white/5 border border-white/10 rounded-full p-1" role="group" aria-label="Language selector">
+        <div class="flex items-center gap-3">
+            <button type="button" onclick="downloadGeneratedCV()" class="download-cv-btn h-9 bg-white/5 hover:bg-brand/20 border border-white/10 hover:border-brand text-white px-4 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer">
+                <i class="download-cv-icon fa-solid fa-file-pdf text-brand"></i> <span data-i18n="downloadCv">Download CV</span>
+            </button>
+            <div class="h-9 flex items-center gap-1 bg-white/5 border border-white/10 rounded-full p-1" role="group" aria-label="Language selector">
                 <button type="button" onclick="setLanguage('es')" data-lang-btn="es" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-all cursor-pointer text-gray-400 hover:text-white">ES</button>
                 <button type="button" onclick="setLanguage('en')" data-lang-btn="en" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-all cursor-pointer bg-brand text-white shadow">EN</button>
             </div>
-            <a href="mailto:luiscarlosealo@gmail.com" title="Email" class="text-gray-400 hover:text-brand transition-colors text-lg"><i class="fa-solid fa-envelope"></i></a>
-            <a href="https://www.linkedin.com/in/luiscarlosealo/" target="_blank" title="LinkedIn" class="text-gray-400 hover:text-brand transition-colors text-lg"><i class="fa-brands fa-linkedin"></i></a>
         </div>
     </nav>
 
-    <div class="md:hidden fixed top-4 right-4 z-50 glass rounded-full p-1 flex items-center gap-1 shadow-lg" role="group" aria-label="Language selector">
-        <button type="button" onclick="setLanguage('es')" data-lang-btn="es" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-all cursor-pointer text-gray-400 hover:text-white">ES</button>
-        <button type="button" onclick="setLanguage('en')" data-lang-btn="en" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-all cursor-pointer bg-brand text-white shadow">EN</button>
+    <div class="md:hidden fixed top-4 right-4 z-50 flex items-center gap-2">
+        <button type="button" id="mobile-cv-btn" onclick="downloadGeneratedCV()" aria-label="Download CV" class="download-cv-btn h-9 glass text-white px-3.5 rounded-full text-xs font-bold hover:bg-brand/20 hover:border-brand transition-all duration-300 flex items-center gap-1.5 shadow-lg cursor-pointer opacity-0 pointer-events-none scale-95">
+            <i class="download-cv-icon fa-solid fa-file-pdf text-brand"></i> <span>CV</span>
+        </button>
+        <div class="h-9 glass rounded-full p-1 flex items-center gap-1 shadow-lg" role="group" aria-label="Language selector">
+            <button type="button" onclick="setLanguage('es')" data-lang-btn="es" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-all cursor-pointer text-gray-400 hover:text-white">ES</button>
+            <button type="button" onclick="setLanguage('en')" data-lang-btn="en" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-all cursor-pointer bg-brand text-white shadow">EN</button>
+        </div>
     </div>
 
     <nav class="md:hidden fixed bottom-4 left-4 right-4 glass rounded-2xl z-50 shadow-2xl">
@@ -55,7 +61,7 @@
         </div>
     </nav>
 
-    <header id="hero-section" class="relative min-h-screen md:min-h-[80vh] flex items-center justify-center overflow-hidden border-b border-white/5 py-24 md:py-0">
+    <header id="hero-section" class="relative min-h-screen md:min-h-[80vh] flex items-center justify-center overflow-hidden border-b border-white/5 py-24 md:pt-28 md:pb-24">
         <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-[#121212] z-10"></div>
         
         <video autoplay loop muted playsinline class="absolute z-0 w-auto min-w-full min-h-full max-w-none object-cover opacity-40 mix-blend-screen">
@@ -74,8 +80,8 @@
             </p>
            
             <div class="flex flex-wrap justify-center items-center gap-6 mt-4">
-                <button type="button" id="download-cv-btn" onclick="downloadGeneratedCV()" class="glass text-white px-6 py-3 rounded-xl font-bold hover:bg-brand/20 hover:border-brand transition-all flex items-center gap-2 shadow-lg cursor-pointer">
-                    <i id="download-cv-icon" class="fa-solid fa-file-pdf text-brand"></i> <span data-i18n="downloadCv">Download CV</span>
+                <button type="button" id="download-cv-btn" onclick="downloadGeneratedCV()" class="download-cv-btn glass text-white px-6 py-3 rounded-xl font-bold hover:bg-brand/20 hover:border-brand transition-all flex items-center gap-2 shadow-lg cursor-pointer">
+                    <i id="download-cv-icon" class="download-cv-icon fa-solid fa-file-pdf text-brand"></i> <span data-i18n="downloadCv">Download CV</span>
                 </button>
                 
                 <div class="flex items-center justify-center gap-3 sm:gap-5 px-6 py-3 glass rounded-xl">
@@ -636,6 +642,7 @@
                 heroSection.style.display = 'none';
                 featuredSection.style.display = 'none';
             }
+            updateMobileCvButton();
 
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.className = btn.getAttribute('data-slug') === slug
@@ -683,10 +690,23 @@
         }
         window.loadMarkdown = loadSection;
 
+        function updateMobileCvButton() {
+            const btn = document.getElementById('mobile-cv-btn');
+            if (!btn) return;
+            const shouldShow = currentSlug !== '' || window.scrollY > 380;
+            btn.classList.toggle('opacity-100', shouldShow);
+            btn.classList.toggle('pointer-events-auto', shouldShow);
+            btn.classList.toggle('scale-100', shouldShow);
+            btn.classList.toggle('opacity-0', !shouldShow);
+            btn.classList.toggle('pointer-events-none', !shouldShow);
+            btn.classList.toggle('scale-95', !shouldShow);
+        }
+
         window.addEventListener('scroll', () => {
             const nav = document.getElementById('navbar');
             if (window.scrollY > 50) nav.classList.add('bg-black/40', 'shadow-lg');
             else nav.classList.remove('bg-black/40', 'shadow-lg');
+            updateMobileCvButton();
         });
 
         // Carga inicial según la URL (/portfolio, /lab...). Si no existe, vuelve a home.
