@@ -1,6 +1,6 @@
 sections:
-  - title_es: "Juegos Publicados"
-    title_en: "Published Games"
+  - title_es: "Videojuegos"
+    title_en: "Games"
     items:
       - title_es: "Univerzoom: Misión al Universo"
         title_en: "Univerzoom: Misión al Universo"
@@ -14,16 +14,21 @@ sections:
             url: "https://play.google.com/store/apps/details?id=com.EALOAnimation.Univerzoom"
             highlight: true
 
-      - title_es: "Puzzle Runner"
-        title_en: "Puzzle Runner"
-        description_es: "Una experiencia interactiva de puzles para dispositivos móviles que combina mecánicas dinámicas con pipelines optimizados de arte técnico."
-        description_en: "An interactive mobile puzzle experience blending fast-paced mechanics with optimized technical art pipelines."
-        embeds:
-          - url: "https://www.youtube.com/embed/_5B-jm2Qm9w?modestbranding=1&rel=0&iv_load_policy=3"
+      - title_es: "Lundo"
+        title_en: "Lundo"
+        subtitle_es: "Juego Web • En Desarrollo (WIP)"
+        subtitle_en: "Web Game • Work in Progress"
+        description_es: "Juego educativo de puzles y aventura en el navegador diseñado para la enseñanza de las matemáticas a niños de primaria. Combina exploración 3D estilizada con desafíos matemáticos interactivos."
+        description_en: "Educational web puzzle-adventure game designed to teach mathematics to elementary school children. Combines stylized 3D exploration with interactive math challenges."
+        images:
+          - src: "media/lundo.jpg"
+            alt_es: "Lundo - Juego educativo de matemáticas"
+            alt_en: "Lundo - Educational math game"
+            zoomable: false
         links:
-          - label_es: "Descargar en Google Play"
-            label_en: "Download on Google Play"
-            url: "https://play.google.com/store/apps/details?id=com.EaloInteractive.PuzzleRunner&pli=1"
+          - label_es: "Jugar en el Navegador"
+            label_en: "Play in Browser"
+            url: "https://lundo.ealo.pro"
             highlight: true
 
   - title_es: "Arte Técnico y Showcase 3D"
@@ -35,6 +40,20 @@ sections:
         description_en: "Some of my work as a Technical Artist at PolygonUs. My work in this projects include: Unity-Unreal Engine Asset Integration, Shader development, VFX and particles, Animations, Lighting and post-processing."
         embeds:
           - url: "https://www.youtube.com/embed/4ePD8apeZhc?modestbranding=1&rel=0&iv_load_policy=3"
+
+      - title_es: "Experiencia KFC en Roblox: Hub Interactivo y Minijuegos"
+        title_en: "KFC Roblox Experience: Interactive Hub & Minigames"
+        description_es: "Desarrollo de una experiencia de marca en Roblox diseñada para impulsar la retención de jugadores. Incluye un amplio hub interactivo con coleccionables ocultos y tres modos jugables distintos: Fútbol, Carrera de Obstáculos (Obby) y Simulador de Cocina."
+        description_en: "Developed a branded Roblox experience designed to drive player retention. Features an expansive hub world with hidden collectibles and three distinct playable modes: Football, Obstacle Course (Obby), and a Cooking Simulator."
+        embeds:
+          - url: "https://www.youtube.com/embed/-eMxNHhHk0E?si=hvDFJ3zmF0eG1Eub"
+
+      - title_es: "Puzzle Runner"
+        title_en: "Puzzle Runner"
+        description_es: "Una experiencia interactiva de puzles para dispositivos móviles que combina mecánicas dinámicas con pipelines optimizados de arte técnico."
+        description_en: "An interactive mobile puzzle experience blending fast-paced mechanics with optimized technical art pipelines."
+        embeds:
+          - url: "https://www.youtube.com/embed/_5B-jm2Qm9w?modestbranding=1&rel=0&iv_load_policy=3"
 
       - title_es: "Explorar Más Trabajo"
         title_en: "Explore More Work"
@@ -50,13 +69,6 @@ sections:
           - label_es: "Visitar Perfil de ArtStation"
             label_en: "Visit ArtStation Profile"
             url: "https://ealo.artstation.com/"
-
-      - title_es: "Experiencia KFC en Roblox: Hub Interactivo y Minijuegos"
-        title_en: "KFC Roblox Experience: Interactive Hub & Minigames"
-        description_es: "Desarrollo de una experiencia de marca en Roblox diseñada para impulsar la retención de jugadores. Incluye un amplio hub interactivo con coleccionables ocultos y tres modos jugables distintos: Fútbol, Carrera de Obstáculos (Obby) y Simulador de Cocina."
-        description_en: "Developed a branded Roblox experience designed to drive player retention. Features an expansive hub world with hidden collectibles and three distinct playable modes: Football, Obstacle Course (Obby), and a Cooking Simulator."
-        embeds:
-          - url: "https://www.youtube.com/embed/-eMxNHhHk0E?si=hvDFJ3zmF0eG1Eub"
 
   - title_es: "Apps"
     title_en: "Apps"

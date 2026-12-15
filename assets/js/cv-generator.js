@@ -21,7 +21,10 @@
             teaching: 'TEACHING AND RESEARCH EXPERIENCE',
             skills: 'SKILLS',
             education: 'EDUCATION',
-            contact: 'CONTACT ME'
+            contact: 'CONTACT ME',
+            publications: 'PUBLICATIONS',
+            projects: 'FEATURED PROJECTS',
+            watchVideo: 'Watch on YouTube'
         },
         es: {
             profile: 'PERFIL PROFESIONAL',
@@ -29,7 +32,10 @@
             teaching: 'EXPERIENCIA DOCENTE E INVESTIGATIVA',
             skills: 'HABILIDADES',
             education: 'EDUCACIÓN',
-            contact: 'CONTACTO'
+            contact: 'CONTACTO',
+            publications: 'PUBLICACIONES',
+            projects: 'PROYECTOS DESTACADOS',
+            watchVideo: 'Ver en YouTube'
         }
     };
 
@@ -96,6 +102,13 @@
         } else if (kind === 'portfolio') {
             doc.roundedRect(cx - 1.15, cy - 0.6, 2.3, 1.55, 0.25, 0.25, 'F');
             doc.rect(cx - 0.55, cy - 1.05, 1.1, 0.45, 'S');
+        } else if (kind === 'book') {
+            doc.rect(cx - 1.35, cy - 1.15, 2.7, 2.3, 'S');
+            doc.line(cx, cy - 1.15, cx, cy + 1.15);
+            doc.line(cx - 0.95, cy - 0.4, cx - 0.35, cy - 0.4);
+            doc.line(cx + 0.35, cy - 0.4, cx + 0.95, cy - 0.4);
+            doc.line(cx - 0.95, cy + 0.3, cx - 0.35, cy + 0.3);
+            doc.line(cx + 0.35, cy + 0.3, cx + 0.95, cy + 0.3);
         } else if (kind === 'link') {
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(5.8);
@@ -170,6 +183,13 @@
             ? (getJsYaml().load(homeDataOrYaml) || {})
             : (homeDataOrYaml || {});
         var opts = options || {};
+        var mode = opts.mode === 'academic' ? 'academic' : 'tech';
+        var academicData = typeof opts.academicData === 'string'
+            ? (getJsYaml().load(opts.academicData) || {})
+            : (opts.academicData || null);
+        var portfolioData = typeof opts.portfolioData === 'string'
+            ? (getJsYaml().load(opts.portfolioData) || {})
+            : (opts.portfolioData || null);
         var JsPDF = getJsPDF();
         var doc = new JsPDF({
             orientation: 'portrait',
@@ -190,7 +210,9 @@
         var mainBottomLimit = pageHeight - 17;
 
         doc.setProperties({
-            title: normalizedLang === 'es' ? 'CV - Luis Carlos Ealo' : 'Resume - Luis Carlos Ealo',
+            title: mode === 'academic'
+                ? (normalizedLang === 'es' ? 'CV Académico - Luis Carlos Ealo' : 'Academic CV - Luis Carlos Ealo')
+                : (normalizedLang === 'es' ? 'CV - Luis Carlos Ealo' : 'Resume - Luis Carlos Ealo'),
             subject: 'Curriculum Vitae',
             author: 'Luis Carlos Ealo',
             creator: 'EaloLab CV Generator'
@@ -273,9 +295,13 @@
         doc.setTextColor(COLORS.yellow[0], COLORS.yellow[1], COLORS.yellow[2]);
         doc.text('EALO', mainTextX + firstPartW, bannerTop + 12.5);
 
-        var subtitle = normalizedLang === 'es'
-            ? 'DESARROLLADOR DE VIDEOJUEGOS  •  ESPECIALISTA VR/AR  •  ARTISTA TÉCNICO SENIOR  •  ANIMADOR 3D  •  INGENIERO DE SISTEMAS'
-            : 'GAME DEVELOPER  •  VR/AR SPECIALIST  •  TECHNICAL ARTIST  •  3D ANIMATOR  •  COMPUTER ENGINEER';
+        var subtitle = mode === 'academic'
+            ? (normalizedLang === 'es'
+                ? 'PROFESOR UNIVERSITARIO  •  INVESTIGADOR  •  MAGÍSTER EN CREACIÓN AUDIOVISUAL  •  ARTISTA TÉCNICO SENIOR  •  INGENIERO DE SISTEMAS'
+                : 'UNIVERSITY PROFESSOR  •  RESEARCHER  •  M.A. IN AUDIOVISUAL CREATION  •  SENIOR TECHNICAL ARTIST  •  COMPUTER ENGINEER')
+            : (normalizedLang === 'es'
+                ? 'DESARROLLADOR DE VIDEOJUEGOS  •  ESPECIALISTA VR/AR  •  ARTISTA TÉCNICO SENIOR  •  ANIMADOR 3D  •  INGENIERO DE SISTEMAS'
+                : 'GAME DEVELOPER  •  VR/AR SPECIALIST  •  TECHNICAL ARTIST  •  3D ANIMATOR  •  COMPUTER ENGINEER');
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(7.6);
         doc.setTextColor(COLORS.bodyDark[0], COLORS.bodyDark[1], COLORS.bodyDark[2]);
@@ -319,7 +345,8 @@
         }
 
         // 1. Profile
-        var profileText = data.profile ? (data.profile[normalizedLang] || data.profile.en || data.profile.es || '') : '';
+        var profileSource = (mode === 'academic' && data.profile_academic) ? data.profile_academic : data.profile;
+        var profileText = profileSource ? (profileSource[normalizedLang] || profileSource.en || profileSource.es || '') : '';
         if (profileText) {
             drawMainSectionHeader(labels.profile, 'profile');
             doc.setFont('helvetica', 'normal');
@@ -334,8 +361,8 @@
             y += 5;
         }
 
-        // 2. Professional Experience
-        if (Array.isArray(data.experience) && data.experience.length) {
+        function drawExperienceSection() {
+            if (!Array.isArray(data.experience) || !data.experience.length) return;
             drawMainSectionHeader(labels.experience, 'briefcase');
             data.experience.forEach(function (exp, idx) {
                 var role = pick(exp, 'role', normalizedLang);
@@ -399,9 +426,9 @@
             y += 4;
         }
 
-        // 3. Teaching & Research Experience
-        if (Array.isArray(data.teaching) && data.teaching.length) {
-            drawMainSectionHeader(labels.teaching, 'briefcase');
+        function drawTeachingSection() {
+            if (!Array.isArray(data.teaching) || !data.teaching.length) return;
+            drawMainSectionHeader(labels.teaching, 'education');
             data.teaching.forEach(function (item, idx) {
                 var role = pick(item, 'role', normalizedLang);
                 var inst = pick(item, 'institution', normalizedLang);
@@ -456,6 +483,16 @@
 
                 if (idx < data.teaching.length - 1) y += 3.2;
             });
+            y += 4;
+        }
+
+        // 2 & 3. Main Experience Order based on CV focus
+        if (mode === 'academic') {
+            drawTeachingSection();
+            drawExperienceSection();
+        } else {
+            drawExperienceSection();
+            drawTeachingSection();
         }
 
         // Left Dark Sidebar
@@ -471,9 +508,16 @@
             drawVectorIcon(doc, iconKind, sidebarTextX + 2.5, sy - 0.6, COLORS.charcoal);
 
             doc.setFont('helvetica', 'bold');
-            doc.setFontSize(10);
+            var headerFontSize = 10;
+            doc.setFontSize(headerFontSize);
+            var upperTitle = title.toUpperCase();
+            var maxHeaderW = sidebarWidth - (sidebarTextX + 7.5) - 3.5;
+            while (headerFontSize > 8 && doc.getTextWidth(upperTitle) > maxHeaderW) {
+                headerFontSize -= 0.4;
+                doc.setFontSize(headerFontSize);
+            }
             doc.setTextColor(COLORS.white[0], COLORS.white[1], COLORS.white[2]);
-            doc.text(title.toUpperCase(), sidebarTextX + 7.5, sy + 0.4);
+            doc.text(upperTitle, sidebarTextX + 7.5, sy + 0.4);
             sy += 7.2;
         }
 
@@ -493,12 +537,19 @@
 
         function drawContactSection() {
             drawSidebarSectionHeader(labels.contact, 'user');
-            var contactItems = [
-                { icon: 'globe', label: 'ealo.pro', url: 'https://ealo.pro' },
-                { icon: 'portfolio', label: 'ealo.pro/portfolio', url: 'https://ealo.pro/portfolio' },
-                { icon: 'mail', label: 'contact@ealo.pro', url: 'mailto:contact@ealo.pro' },
-                { icon: 'link', label: 'linkedin.com/in/luiscarlosealo', url: 'https://www.linkedin.com/in/luiscarlosealo/' }
-            ];
+            var contactItems = mode === 'academic'
+                ? [
+                    { icon: 'globe', label: 'ealo.pro/edu', url: 'https://ealo.pro/edu' },
+                    { icon: 'book', label: 'ealo.pro/academic', url: 'https://ealo.pro/academic' },
+                    { icon: 'mail', label: 'contact@ealo.pro', url: 'mailto:contact@ealo.pro' },
+                    { icon: 'link', label: 'linkedin.com/in/luiscarlosealo', url: 'https://www.linkedin.com/in/luiscarlosealo/' }
+                ]
+                : [
+                    { icon: 'globe', label: 'ealo.pro', url: 'https://ealo.pro' },
+                    { icon: 'portfolio', label: 'ealo.pro/portfolio', url: 'https://ealo.pro/portfolio' },
+                    { icon: 'mail', label: 'contact@ealo.pro', url: 'mailto:contact@ealo.pro' },
+                    { icon: 'link', label: 'linkedin.com/in/luiscarlosealo', url: 'https://www.linkedin.com/in/luiscarlosealo/' }
+                ];
 
             contactItems.forEach(function (item) {
                 doc.setFillColor(COLORS.yellow[0], COLORS.yellow[1], COLORS.yellow[2]);
@@ -608,6 +659,146 @@
             });
         }
 
+        function toWatchUrl(rawUrl) {
+            var u = String(rawUrl || '').trim();
+            var m = u.match(/(?:youtube\.com\/embed\/|youtu\.be\/|youtube\.com\/watch\?v=)([A-Za-z0-9_-]{6,})/);
+            return m ? ('https://www.youtube.com/watch?v=' + m[1]) : u;
+        }
+
+        function measurePublicationsHeight(acData) {
+            if (!acData || !Array.isArray(acData.sections) || !acData.sections.length) return 0;
+            var items = Array.isArray(acData.sections[0].items) ? acData.sections[0].items : [];
+            if (!items.length) return 0;
+            var h = 10;
+            doc.setFontSize(8.0);
+            items.forEach(function (item) {
+                var title = pick(item, 'title', normalizedLang);
+                var links = Array.isArray(item.links) ? item.links : [];
+                if (title) h += doc.splitTextToSize(title.toUpperCase(), sidebarTextWidth).length * 3.5;
+                if (item.stacked_buttons && links.length) {
+                    h += links.length * 3.6;
+                } else if (links.length && links[0].url) {
+                    h += 3.6;
+                }
+                h += 2.6;
+            });
+            return h;
+        }
+
+        function drawPublicationsSection(acData) {
+            if (!acData || !Array.isArray(acData.sections) || !acData.sections.length) return false;
+            var pubSec = acData.sections[0];
+            var items = Array.isArray(pubSec.items) ? pubSec.items : [];
+            if (!items.length) return false;
+
+            drawSidebarSectionHeader(labels.publications, 'book');
+
+            items.forEach(function (item, idx) {
+                if (sy > pageHeight - 20) return;
+                var title = pick(item, 'title', normalizedLang);
+                var links = Array.isArray(item.links) ? item.links : [];
+
+                doc.setFillColor(COLORS.yellow[0], COLORS.yellow[1], COLORS.yellow[2]);
+                doc.circle(sidebarLineX, sy - 0.9, 1.0, 'F');
+
+                if (title) {
+                    doc.setFont('helvetica', 'bold');
+                    doc.setFontSize(8.0);
+                    doc.setTextColor(COLORS.white[0], COLORS.white[1], COLORS.white[2]);
+                    var tLines = doc.splitTextToSize(title.toUpperCase(), sidebarTextWidth);
+                    tLines.forEach(function (tLine) {
+                        doc.text(tLine, sidebarTextX, sy);
+                        sy += 3.5;
+                    });
+                }
+
+                if (item.stacked_buttons && links.length) {
+                    links.forEach(function (lnk) {
+                        if (!lnk || !lnk.url) return;
+                        var lbl = pick(lnk, 'label', normalizedLang) || lnk.url;
+                        doc.setFont('helvetica', 'normal');
+                        doc.setFontSize(7.6);
+                        doc.setTextColor(COLORS.yellow[0], COLORS.yellow[1], COLORS.yellow[2]);
+                        doc.textWithLink('• ' + lbl, sidebarTextX, sy, { url: lnk.url });
+                        sy += 3.6;
+                    });
+                } else if (links.length && links[0].url) {
+                    var linkLabel = pick(links[0], 'label', normalizedLang) || links[0].url;
+                    doc.setFont('helvetica', 'normal');
+                    doc.setFontSize(7.5);
+                    doc.setTextColor(COLORS.yellow[0], COLORS.yellow[1], COLORS.yellow[2]);
+                    doc.textWithLink(linkLabel, sidebarTextX, sy, { url: links[0].url });
+                    sy += 3.6;
+                }
+
+                if (idx < items.length - 1) sy += 2.6;
+            });
+            return true;
+        }
+
+        function drawFeaturedProjectsSection(pfData) {
+            if (!pfData || !Array.isArray(pfData.sections)) return false;
+            var projects = [];
+            pfData.sections.forEach(function (sec) {
+                (sec.items || []).forEach(function (item) {
+                    var links = Array.isArray(item.links) ? item.links : [];
+                    var isArtstation = links.some(function (l) {
+                        return l && l.url && l.url.toLowerCase().indexOf('artstation.com') !== -1;
+                    });
+                    if (isArtstation) return;
+                    projects.push(item);
+                });
+            });
+            if (!projects.length) return false;
+
+            drawSidebarSectionHeader(labels.projects, 'portfolio');
+
+            projects.forEach(function (item, idx) {
+                if (sy > pageHeight - 16) return;
+                var title = pick(item, 'title', normalizedLang);
+                var links = Array.isArray(item.links) ? item.links : [];
+                var embeds = Array.isArray(item.embeds) ? item.embeds : [];
+
+                doc.setFillColor(COLORS.yellow[0], COLORS.yellow[1], COLORS.yellow[2]);
+                doc.circle(sidebarLineX, sy - 0.9, 1.0, 'F');
+
+                if (title) {
+                    doc.setFont('helvetica', 'bold');
+                    doc.setFontSize(8.0);
+                    doc.setTextColor(COLORS.white[0], COLORS.white[1], COLORS.white[2]);
+                    var tLines = doc.splitTextToSize(title.toUpperCase(), sidebarTextWidth);
+                    tLines.forEach(function (tLine) {
+                        doc.text(tLine, sidebarTextX, sy);
+                        sy += 3.5;
+                    });
+                }
+
+                var actionLabel = '';
+                var actionUrl = '';
+                if (links.length && links[0].url) {
+                    actionLabel = pick(links[0], 'label', normalizedLang);
+                    actionUrl = links[0].url;
+                } else if (embeds.length) {
+                    var rawEmb = typeof embeds[0] === 'string' ? embeds[0] : (embeds[0] && embeds[0].url);
+                    if (rawEmb) {
+                        actionLabel = labels.watchVideo;
+                        actionUrl = toWatchUrl(rawEmb);
+                    }
+                }
+
+                if (actionUrl) {
+                    doc.setFont('helvetica', 'normal');
+                    doc.setFontSize(7.5);
+                    doc.setTextColor(COLORS.yellow[0], COLORS.yellow[1], COLORS.yellow[2]);
+                    doc.textWithLink(actionLabel, sidebarTextX, sy, { url: actionUrl });
+                    sy += 3.6;
+                }
+
+                if (idx < projects.length - 1) sy += 2.6;
+            });
+            return true;
+        }
+
         doc.setPage(1);
         sy = 69;
         drawContactSection();
@@ -617,12 +808,19 @@
             drawEducationSection(data.education);
         }
 
-        if (Array.isArray(data.skills) && data.skills.length) {
-            var skillsNeeded = measureSkillsHeight(data.skills) + 8;
-            if (totalPages === 1 && sy + skillsNeeded <= pageHeight - 12) {
-                drawSidebarDivider();
-                drawSkillsSection(data.skills);
-            } else {
+        if (mode === 'academic') {
+            var pubsOnPage2 = false;
+            if (academicData) {
+                var pubsNeeded = measurePublicationsHeight(academicData) + 8;
+                if (pubsNeeded > 8 && sy + pubsNeeded <= pageHeight - 12) {
+                    drawSidebarDivider();
+                    drawPublicationsSection(academicData);
+                } else if (pubsNeeded > 8) {
+                    pubsOnPage2 = true;
+                }
+            }
+
+            if (totalPages >= 2 || pubsOnPage2 || (Array.isArray(data.skills) && data.skills.length)) {
                 if (totalPages < 2) {
                     doc.addPage();
                     totalPages = doc.getNumberOfPages();
@@ -630,7 +828,53 @@
                 }
                 doc.setPage(2);
                 sy = 20;
-                drawSkillsSection(data.skills);
+                var hasAcademicPage2Block = false;
+                if (pubsOnPage2 && academicData) {
+                    if (drawPublicationsSection(academicData)) hasAcademicPage2Block = true;
+                }
+                if (Array.isArray(data.skills) && data.skills.length) {
+                    if (hasAcademicPage2Block) drawSidebarDivider();
+                    drawSkillsSection(data.skills);
+                    hasAcademicPage2Block = true;
+                }
+                if (portfolioData && sy < pageHeight - 28) {
+                    if (hasAcademicPage2Block) drawSidebarDivider();
+                    drawFeaturedProjectsSection(portfolioData);
+                }
+            }
+        } else {
+            var skillsOnPage2 = false;
+            if (Array.isArray(data.skills) && data.skills.length) {
+                var skillsNeeded = measureSkillsHeight(data.skills) + 8;
+                if (sy + skillsNeeded <= pageHeight - 12) {
+                    drawSidebarDivider();
+                    drawSkillsSection(data.skills);
+                } else {
+                    skillsOnPage2 = true;
+                }
+            }
+
+            if (totalPages >= 2 || skillsOnPage2) {
+                if (totalPages < 2) {
+                    doc.addPage();
+                    totalPages = doc.getNumberOfPages();
+                    drawPageChrome(totalPages);
+                }
+                doc.setPage(2);
+                sy = 20;
+                var hasPage2Block = false;
+                if (skillsOnPage2) {
+                    drawSkillsSection(data.skills);
+                    hasPage2Block = true;
+                }
+                if (academicData) {
+                    if (hasPage2Block) drawSidebarDivider();
+                    if (drawPublicationsSection(academicData)) hasPage2Block = true;
+                }
+                if (portfolioData && sy < pageHeight - 28) {
+                    if (hasPage2Block) drawSidebarDivider();
+                    drawFeaturedProjectsSection(portfolioData);
+                }
             }
         }
 
@@ -645,14 +889,20 @@
             }
         }
 
-        var filename = normalizedLang === 'es'
-            ? 'CV_Luis_Carlos_Ealo_ES.pdf'
-            : 'CV_Luis_Carlos_Ealo_EN.pdf';
+        var filename = mode === 'academic'
+            ? (normalizedLang === 'es' ? 'CV_Luis_Carlos_Ealo_Academico_ES.pdf' : 'CV_Luis_Carlos_Ealo_Academic_EN.pdf')
+            : (normalizedLang === 'es' ? 'CV_Luis_Carlos_Ealo_Tech_ES.pdf' : 'CV_Luis_Carlos_Ealo_Tech_EN.pdf');
 
         return { doc: doc, filename: filename };
     }
 
-    async function downloadGeneratedCV() {
+    async function downloadGeneratedCV(mode) {
+        var resolvedMode = mode === 'academic' || mode === 'tech'
+            ? mode
+            : (typeof global.getCurrentHomeMode === 'function' ? global.getCurrentHomeMode() : 'tech');
+        if (typeof global.closeAllCvMenus === 'function') {
+            global.closeAllCvMenus();
+        }
         var buttons = Array.prototype.slice.call(document.querySelectorAll('.download-cv-btn'));
         var lang = typeof global.getCurrentLanguage === 'function'
             ? global.getCurrentLanguage()
@@ -678,16 +928,32 @@
 
             var results = await Promise.all([
                 fetch('content/home.yml', { cache: 'no-store' }),
+                fetch('content/academic.yml', { cache: 'no-store' }).catch(function () { return null; }),
+                fetch('content/portfolio.yml', { cache: 'no-store' }).catch(function () { return null; }),
                 loadProfileImageDataUrl('media/profile.jpg')
             ]);
 
-            var response = results[0];
-            var profileImage = results[1];
-            if (!response.ok) throw new Error('Could not load content/home.yml');
-            var yamlText = await response.text();
-            var homeData = getJsYaml().load(yamlText) || {};
+            var homeResp = results[0];
+            var academicResp = results[1];
+            var portfolioResp = results[2];
+            var profileImage = results[3];
+            if (!homeResp.ok) throw new Error('Could not load content/home.yml');
 
-            var pdfResult = generateCVPdf(lang, homeData, { profileImage: profileImage });
+            var yamlLoader = getJsYaml();
+            var homeData = yamlLoader.load(await homeResp.text()) || {};
+            var academicData = (academicResp && academicResp.ok)
+                ? (yamlLoader.load(await academicResp.text()) || null)
+                : null;
+            var portfolioData = (portfolioResp && portfolioResp.ok)
+                ? (yamlLoader.load(await portfolioResp.text()) || null)
+                : null;
+
+            var pdfResult = generateCVPdf(lang, homeData, {
+                mode: resolvedMode,
+                profileImage: profileImage,
+                academicData: academicData,
+                portfolioData: portfolioData
+            });
             pdfResult.doc.save(pdfResult.filename);
         } catch (err) {
             console.error('Error generating CV PDF:', err);

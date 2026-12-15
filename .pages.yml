@@ -13,7 +13,17 @@ content:
     format: yaml
     fields:
       - name: profile
-        label: Perfil Profesional
+        label: Perfil Profesional (Técnico)
+        type: object
+        fields:
+          - name: es
+            label: Español
+            type: text
+          - name: en
+            label: English
+            type: text
+      - name: profile_academic
+        label: Perfil Profesional (Académico / /edu)
         type: object
         fields:
           - name: es
@@ -215,6 +225,11 @@ content:
                   - name: url
                     label: URL del video o embed
                     type: string
+                  - name: thumbnail
+                    label: Miniatura personalizada (opcional, para Instagram/LinkedIn)
+                    type: image
+                    options:
+                      media: media
               - name: stacked_buttons
                 label: Botones grandes apilados
                 type: boolean
@@ -307,6 +322,11 @@ content:
                   - name: url
                     label: URL del video o embed
                     type: string
+                  - name: thumbnail
+                    label: Miniatura personalizada (opcional, para Instagram/LinkedIn)
+                    type: image
+                    options:
+                      media: media
               - name: links
                 label: Botones / Enlaces
                 type: object

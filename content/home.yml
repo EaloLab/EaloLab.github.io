@@ -4,19 +4,25 @@ profile:
   en: >-
     Senior Technical Artist and Game Developer with over 25 years of experience in the digital industry, specializing in immersive technologies (VR/AR/XR), 3D animation, and game mechanics. Proven expertise in Unity, Unreal Engine, Maya, and Houdini, with a strong background in technical art, visual effects (VFX), and real-time engines. Fluent in English (C2) and Spanish, I have led creative and technical projects for international clients, blending innovation with production efficiency. Adept at shader development, procedural animation, pipeline integration, and interactive storytelling across platforms. I bring a multidisciplinary perspective that bridges engineering, art, and gameplay.
 
+profile_academic:
+  es: >-
+    Profesional bilingüe (Inglés C2) con Maestría y pregrado en Ingeniería, más de 25 años de trayectoria combinada en docencia universitaria y la industria creativa. Cuento con experiencia directiva y administrativa en gestión académica (Director de Programas Universitarios), liderando la creación y transformación de currículos, la evaluación de calidad de los programas y la gestión de docentes. Sumo más de 20 años como docente universitario y poseo conocimientos avanzados en plataformas LMS, metodologías de e-learning, gamificación y tecnologías emergentes (Realidad Virtual, Inteligencia Artificial y entornos inmersivos).
+  en: >-
+    Bilingual professional (C2 English) with a Master's degree and a Bachelor's degree in Engineering, bringing over 25 years of combined experience in university teaching and the creative industry. I have executive and administrative experience in academic management (University Program Director), leading curriculum design and transformation, program quality assessment, and faculty management. With over 20 years as a university professor, I possess advanced expertise in LMS platforms, e-learning methodologies, gamification, and emerging technologies (Virtual Reality, Artificial Intelligence, and immersive environments).
+
 skills:
   - category_es: "Motores de Videojuegos"
     category_en: "Game Engines"
-    items_es: "Unity 3D, Unreal Engine, Roblox Studio, Three.js, GameMaker, GDevelop"
-    items_en: "Unity 3D, Unreal Engine, Roblox Studio, Three.js, GameMaker, GDevelop"
+    items_es: "Unity 3D, Unreal Engine, Roblox Studio, GameMaker, GDevelop"
+    items_en: "Unity 3D, Unreal Engine, Roblox Studio, GameMaker, GDevelop"
   - category_es: "Programación"
     category_en: "Programming"
-    items_es: "C#, JavaScript, TypeScript, Vite, CSS, HTML, GIT"
-    items_en: "C#, JavaScript, TypeScript, Vite, CSS, HTML, GIT"
-  - category_es: "Arte 3D y Técnico"
+    items_es: "C#, JavaScript, TypeScript, Three.js, Vite, CSS, HTML, GIT"
+    items_en: "C#, JavaScript, TypeScript, Three.js, Vite, CSS, HTML, GIT"
+  - category_es: "Arte Técnico y 3D"
     category_en: "3D & Technical Art"
-    items_es: "Maya, Houdini, Blender, 3Ds Max, ZBrush, Substance Painter, Mudbox"
-    items_en: "Maya, Houdini, Blender, 3Ds Max, ZBrush, Substance Painter, Mudbox"
+    items_es: "Maya, Houdini, TouchDesigner, Blender, 3Ds Max, ZBrush, Substance Painter, Mudbox"
+    items_en: "Maya, Houdini, TouchDesigner, Blender, 3Ds Max, ZBrush, Substance Painter, Mudbox"
   - category_es: "VFX y Composición"
     category_en: "VFX & Compositing"
     items_es: "After Effects, Davinci Resolve, Premiere, Photoshop"

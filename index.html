@@ -10,10 +10,10 @@
     <!-- Todo se sirve desde este mismo dominio: sin CDNs, sin FOUC. CSS generado con `npm run build` -->
     <link rel="preload" href="assets/fonts/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/style.css?v=20261214">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261215b">
     <script src="assets/js/js-yaml.min.js"></script>
     <script src="assets/js/jspdf.umd.min.js"></script>
-    <script src="assets/js/cv-generator.js?v=20261214"></script>
+    <script src="assets/js/cv-generator.js?v=20261215c"></script>
 </head>
 <body class="font-sans antialiased overflow-x-hidden">
 
@@ -30,9 +30,32 @@
             <a href="/lab" onclick="event.preventDefault(); loadSection('lab')" class="text-sm font-semibold text-gray-400 hover:text-white transition-colors nav-btn" data-slug="lab" data-i18n="navLab">LAB</a>
         </div>
         <div class="flex items-center gap-3">
-            <button type="button" onclick="downloadGeneratedCV()" class="download-cv-btn h-9 bg-white/5 hover:bg-brand/20 border border-white/10 hover:border-brand text-white px-4 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer">
-                <i class="download-cv-icon fa-solid fa-file-pdf text-brand"></i> <span data-i18n="downloadCv">Download CV</span>
-            </button>
+            <div class="relative cv-dropdown-container">
+                <button type="button" onclick="toggleCvMenu('nav-cv-menu', event)" aria-haspopup="menu" aria-expanded="false" class="download-cv-btn h-9 bg-white/5 hover:bg-brand/20 border border-white/10 hover:border-brand text-white px-4 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer">
+                    <i class="download-cv-icon fa-solid fa-file-pdf text-brand"></i> <span data-i18n="downloadCv">Download CV</span> <i class="fa-solid fa-chevron-down text-[10px] text-gray-400 ml-0.5"></i>
+                </button>
+                <div id="nav-cv-menu" role="menu" class="cv-menu hidden absolute right-0 mt-2 w-64 rounded-xl bg-[#1a1a1d]/95 backdrop-blur-xl border border-white/15 shadow-2xl p-1.5 z-50">
+                    <button type="button" role="menuitem" data-cv-option="tech" onclick="downloadGeneratedCV('tech')" class="cv-option w-full text-left px-3 py-2.5 rounded-lg hover:bg-white/10 transition-colors flex items-start gap-2.5 cursor-pointer">
+                        <i class="fa-solid fa-code text-brand mt-0.5 text-sm"></i>
+                        <div>
+                            <div class="text-xs font-bold text-white" data-i18n="cvTechTitle">Technical / Industry CV</div>
+                            <div class="text-[11px] text-gray-400" data-i18n="cvTechDesc">Technical Art, Games &amp; VR/AR first</div>
+                        </div>
+                    </button>
+                    <button type="button" role="menuitem" data-cv-option="academic" onclick="downloadGeneratedCV('academic')" class="cv-option w-full text-left px-3 py-2.5 rounded-lg hover:bg-white/10 transition-colors flex items-start gap-2.5 cursor-pointer">
+                        <i class="fa-solid fa-graduation-cap text-brand mt-0.5 text-sm"></i>
+                        <div>
+                            <div class="text-xs font-bold text-white" data-i18n="cvAcademicTitle">Academic / Teaching CV</div>
+                            <div class="text-[11px] text-gray-400" data-i18n="cvAcademicDesc">Professor, Research &amp; Publications first</div>
+                        </div>
+                    </button>
+                    <div class="my-1 border-t border-white/10"></div>
+                    <a href="/edu" onclick="event.preventDefault(); toggleProfileMode();" class="cv-mode-switch w-full px-3 py-2 rounded-lg hover:bg-white/10 transition-colors flex items-center justify-between text-[11px] text-gray-300 hover:text-white">
+                        <span class="cv-mode-switch-label">Academic view (/edu)</span>
+                        <i class="fa-solid fa-arrow-right text-[10px] text-brand"></i>
+                    </a>
+                </div>
+            </div>
             <div class="h-9 flex items-center gap-1 bg-white/5 border border-white/10 rounded-full p-1" role="group" aria-label="Language selector">
                 <button type="button" onclick="setLanguage('es')" data-lang-btn="es" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-all cursor-pointer text-gray-400 hover:text-white">ES</button>
                 <button type="button" onclick="setLanguage('en')" data-lang-btn="en" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-all cursor-pointer bg-brand text-white shadow">EN</button>
@@ -41,9 +64,32 @@
     </nav>
 
     <div class="md:hidden fixed top-4 right-4 z-50 flex items-center gap-2">
-        <button type="button" id="mobile-cv-btn" onclick="downloadGeneratedCV()" aria-label="Download CV" class="download-cv-btn h-9 glass text-white px-3.5 rounded-full text-xs font-bold hover:bg-brand/20 hover:border-brand transition-all duration-300 flex items-center gap-1.5 shadow-lg cursor-pointer opacity-0 pointer-events-none scale-95">
-            <i class="download-cv-icon fa-solid fa-file-pdf text-brand"></i> <span>CV</span>
-        </button>
+        <div class="relative cv-dropdown-container">
+            <button type="button" id="mobile-cv-btn" onclick="toggleCvMenu('mobile-cv-menu', event)" aria-haspopup="menu" aria-expanded="false" aria-label="Download CV" class="download-cv-btn h-9 glass text-white px-3.5 rounded-full text-xs font-bold hover:bg-brand/20 hover:border-brand transition-all duration-300 flex items-center gap-1.5 shadow-lg cursor-pointer opacity-0 pointer-events-none scale-95">
+                <i class="download-cv-icon fa-solid fa-file-pdf text-brand"></i> <span>CV</span> <i class="fa-solid fa-chevron-down text-[9px] text-gray-400"></i>
+            </button>
+            <div id="mobile-cv-menu" role="menu" class="cv-menu hidden absolute right-0 mt-2 w-60 rounded-xl bg-[#1a1a1d]/95 backdrop-blur-xl border border-white/15 shadow-2xl p-1.5 z-50">
+                <button type="button" role="menuitem" data-cv-option="tech" onclick="downloadGeneratedCV('tech')" class="cv-option w-full text-left px-3 py-2.5 rounded-lg hover:bg-white/10 transition-colors flex items-start gap-2.5 cursor-pointer">
+                    <i class="fa-solid fa-code text-brand mt-0.5 text-sm"></i>
+                    <div>
+                        <div class="text-xs font-bold text-white" data-i18n="cvTechTitle">Technical / Industry CV</div>
+                        <div class="text-[11px] text-gray-400" data-i18n="cvTechDesc">Technical Art, Games &amp; VR/AR first</div>
+                    </div>
+                </button>
+                <button type="button" role="menuitem" data-cv-option="academic" onclick="downloadGeneratedCV('academic')" class="cv-option w-full text-left px-3 py-2.5 rounded-lg hover:bg-white/10 transition-colors flex items-start gap-2.5 cursor-pointer">
+                    <i class="fa-solid fa-graduation-cap text-brand mt-0.5 text-sm"></i>
+                    <div>
+                        <div class="text-xs font-bold text-white" data-i18n="cvAcademicTitle">Academic / Teaching CV</div>
+                        <div class="text-[11px] text-gray-400" data-i18n="cvAcademicDesc">Professor, Research &amp; Publications first</div>
+                    </div>
+                </button>
+                <div class="my-1 border-t border-white/10"></div>
+                <a href="/edu" onclick="event.preventDefault(); toggleProfileMode();" class="cv-mode-switch w-full px-3 py-2 rounded-lg hover:bg-white/10 transition-colors flex items-center justify-between text-[11px] text-gray-300 hover:text-white">
+                    <span class="cv-mode-switch-label">Academic view (/edu)</span>
+                    <i class="fa-solid fa-arrow-right text-[10px] text-brand"></i>
+                </a>
+            </div>
+        </div>
         <div class="h-9 glass rounded-full p-1 flex items-center gap-1 shadow-lg" role="group" aria-label="Language selector">
             <button type="button" onclick="setLanguage('es')" data-lang-btn="es" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-all cursor-pointer text-gray-400 hover:text-white">ES</button>
             <button type="button" onclick="setLanguage('en')" data-lang-btn="en" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-all cursor-pointer bg-brand text-white shadow">EN</button>
@@ -61,12 +107,13 @@
         </div>
     </nav>
 
-    <header id="hero-section" class="relative min-h-screen md:min-h-[80vh] flex items-center justify-center overflow-hidden border-b border-white/5 py-24 md:pt-28 md:pb-24">
-        <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-[#121212] z-10"></div>
-        
-        <video autoplay loop muted playsinline class="absolute z-0 w-auto min-w-full min-h-full max-w-none object-cover opacity-40 mix-blend-screen">
-            <source src="media/UniverzoomTrailer.mp4" type="video/mp4">
-        </video>
+    <header id="hero-section" class="relative min-h-screen md:min-h-[80vh] flex items-center justify-center border-b border-white/5 py-24 md:pt-28 md:pb-24">
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-[#121212] z-10"></div>
+            <video autoplay loop muted playsinline class="absolute z-0 w-auto min-w-full min-h-full max-w-none object-cover opacity-40 mix-blend-screen">
+                <source src="media/UniverzoomTrailer.mp4" type="video/mp4">
+            </video>
+        </div>
 
         <div class="relative z-20 text-center px-4 max-w-4xl mx-auto mt-16 md:mt-0">
             
@@ -80,9 +127,32 @@
             </p>
            
             <div class="flex flex-wrap justify-center items-center gap-6 mt-4">
-                <button type="button" id="download-cv-btn" onclick="downloadGeneratedCV()" class="download-cv-btn glass text-white px-6 py-3 rounded-xl font-bold hover:bg-brand/20 hover:border-brand transition-all flex items-center gap-2 shadow-lg cursor-pointer">
-                    <i id="download-cv-icon" class="download-cv-icon fa-solid fa-file-pdf text-brand"></i> <span data-i18n="downloadCv">Download CV</span>
-                </button>
+                <div class="relative cv-dropdown-container">
+                    <button type="button" id="download-cv-btn" onclick="toggleCvMenu('hero-cv-menu', event)" aria-haspopup="menu" aria-expanded="false" class="download-cv-btn glass text-white px-6 py-3 rounded-xl font-bold hover:bg-brand/20 hover:border-brand transition-all flex items-center gap-2 shadow-lg cursor-pointer">
+                        <i id="download-cv-icon" class="download-cv-icon fa-solid fa-file-pdf text-brand"></i> <span data-i18n="downloadCv">Download CV</span> <i class="fa-solid fa-chevron-down text-xs text-gray-400 ml-0.5"></i>
+                    </button>
+                    <div id="hero-cv-menu" role="menu" class="cv-menu hidden absolute left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0 mt-2 w-64 rounded-xl bg-[#1a1a1d]/95 backdrop-blur-xl border border-white/15 shadow-2xl p-1.5 z-50 text-left">
+                        <button type="button" role="menuitem" data-cv-option="tech" onclick="downloadGeneratedCV('tech')" class="cv-option w-full text-left px-3 py-2.5 rounded-lg hover:bg-white/10 transition-colors flex items-start gap-2.5 cursor-pointer">
+                            <i class="fa-solid fa-code text-brand mt-0.5 text-sm"></i>
+                            <div>
+                                <div class="text-xs font-bold text-white" data-i18n="cvTechTitle">Technical / Industry CV</div>
+                                <div class="text-[11px] text-gray-400" data-i18n="cvTechDesc">Technical Art, Games &amp; VR/AR first</div>
+                            </div>
+                        </button>
+                        <button type="button" role="menuitem" data-cv-option="academic" onclick="downloadGeneratedCV('academic')" class="cv-option w-full text-left px-3 py-2.5 rounded-lg hover:bg-white/10 transition-colors flex items-start gap-2.5 cursor-pointer">
+                            <i class="fa-solid fa-graduation-cap text-brand mt-0.5 text-sm"></i>
+                            <div>
+                                <div class="text-xs font-bold text-white" data-i18n="cvAcademicTitle">Academic / Teaching CV</div>
+                                <div class="text-[11px] text-gray-400" data-i18n="cvAcademicDesc">Professor, Research &amp; Publications first</div>
+                            </div>
+                        </button>
+                        <div class="my-1 border-t border-white/10"></div>
+                        <a href="/edu" onclick="event.preventDefault(); toggleProfileMode();" class="cv-mode-switch w-full px-3 py-2 rounded-lg hover:bg-white/10 transition-colors flex items-center justify-between text-[11px] text-gray-300 hover:text-white">
+                            <span class="cv-mode-switch-label">Academic view (/edu)</span>
+                            <i class="fa-solid fa-arrow-right text-[10px] text-brand"></i>
+                        </a>
+                    </div>
+                </div>
                 
                 <div class="flex items-center justify-center gap-3 sm:gap-5 px-6 py-3 glass rounded-xl">
                     <a href="mailto:luiscarlosealo@gmail.com" title="Email" class="w-8 flex justify-center text-gray-400 hover:text-white hover:scale-125 transition-all duration-300 text-xl"><i class="fa-solid fa-envelope"></i></a>
@@ -103,7 +173,7 @@
                 <h3 class="text-white font-bold text-xl mb-2" data-i18n="featPortfolioTitle">Interactive Portfolio</h3>
                 <p class="text-gray-400 text-sm" data-i18n="featPortfolioDesc">Explore my latest real-time projects, animations, and VR environments.</p>
             </div>
-            <div onclick="loadSection('academic')" class="glass-card p-6 rounded-2xl cursor-pointer transition-all flex flex-col items-start group">
+            <div id="feat-card-academic" onclick="loadSection('academic')" class="glass-card p-6 rounded-2xl cursor-pointer transition-all flex flex-col items-start group">
                 <div class="bg-white/5 p-3 rounded-lg mb-4 text-brand group-hover:scale-110 transition-transform"><i class="fa-solid fa-graduation-cap text-2xl"></i></div>
                 <h3 class="text-white font-bold text-xl mb-2" data-i18n="featAcademicTitle">Academic Hub</h3>
                 <p class="text-gray-400 text-sm" data-i18n="featAcademicDesc">Access resources, articles, and material from my university courses.</p>
@@ -127,15 +197,23 @@
     <script>
         // Rutas: slug de la URL -> archivo YAML bilingüe en content/
         const ROUTES = {
-            '':          { file: 'content/home.yml' },
+            '':          { file: 'content/home.yml', homeMode: 'tech' },
+            'edu':       { file: 'content/home.yml', homeMode: 'academic' },
             'portfolio': { file: 'content/portfolio.yml' },
             'media':     { file: 'content/media.yml' },
             'academic':  { file: 'content/academic.yml' },
             'store':     { file: 'content/store.yml' },
             'lab':       { file: 'content/lab.yml' }
         };
-        // Alias en español que redirigen a la ruta canónica
-        const ROUTE_ALIASES = { 'portafolio': 'portfolio', 'academico': 'academic', 'tienda': 'store' };
+        // Alias que redirigen a la ruta canónica
+        const ROUTE_ALIASES = {
+            'portafolio': 'portfolio',
+            'academico': 'academic',
+            'tienda': 'store',
+            'docente': 'edu',
+            'profesor': 'edu',
+            'professor': 'edu'
+        };
 
         const LANG_STORAGE_KEY = 'ealo_lang';
         const SPANISH_COUNTRIES = new Set([
@@ -162,7 +240,14 @@
                 navStore: 'STORE',
                 navLab: 'LAB',
                 downloadCv: 'Download CV',
+                cvTechTitle: 'Technical / Industry CV',
+                cvTechDesc: 'Technical Art, Games & VR/AR first',
+                cvAcademicTitle: 'Academic / Teaching CV',
+                cvAcademicDesc: 'Professor, Research & Publications first',
+                switchToEdu: 'Academic view (/edu)',
+                switchToTech: 'Technical view (/)',
                 heroSubtitle: 'Game Developer <span class="text-brand px-2">•</span> VR/AR Specialist <span class="text-brand px-2">•</span> Technical Artist <span class="text-brand px-2">•</span> 3D Animator <span class="text-brand px-2">•</span> Master in Creation &amp; Audiovisual Studies <span class="text-brand px-2">•</span> Computer Engineer',
+                heroSubtitleAcademic: 'University Professor <span class="text-brand px-2">•</span> Researcher <span class="text-brand px-2">•</span> Master in Creation &amp; Audiovisual Studies <span class="text-brand px-2">•</span> Senior Technical Artist <span class="text-brand px-2">•</span> Computer Engineer',
                 featPortfolioTitle: 'Interactive Portfolio',
                 featPortfolioDesc: 'Explore my latest real-time projects, animations, and VR environments.',
                 featAcademicTitle: 'Academic Hub',
@@ -170,6 +255,9 @@
                 featMediaTitle: 'Public Presence',
                 featMediaDesc: 'Watch interviews, behind-the-scenes, and industry talks.',
                 comingSoon: 'Content coming soon',
+                watchInstagramReel: 'Watch Instagram Reel',
+                viewInstagramPost: 'View Instagram Post',
+                viewLinkedInPost: 'View LinkedIn Post',
                 homeHeadings: {
                     profile: 'Professional Profile',
                     skills: 'Skills',
@@ -180,6 +268,7 @@
                 },
                 titles: {
                     '': 'Luis Carlos Ealo - Technical Artist',
+                    'edu': 'Luis Carlos Ealo - University Professor & Researcher',
                     'portfolio': 'Portfolio | Luis Carlos Ealo',
                     'media': 'Media | Luis Carlos Ealo',
                     'academic': 'Academic | Luis Carlos Ealo',
@@ -196,7 +285,14 @@
                 navStore: 'TIENDA',
                 navLab: 'LAB',
                 downloadCv: 'Descargar CV',
+                cvTechTitle: 'CV Técnico / Industria',
+                cvTechDesc: 'Arte Técnico, Videojuegos y VR/AR primero',
+                cvAcademicTitle: 'CV Académico / Profesor',
+                cvAcademicDesc: 'Docencia, Investigación y Publicaciones primero',
+                switchToEdu: 'Ver perfil académico (/edu)',
+                switchToTech: 'Ver perfil técnico (/)',
                 heroSubtitle: 'Desarrollador de Videojuegos <span class="text-brand px-2">•</span> Especialista en VR/AR <span class="text-brand px-2">•</span> Artista Técnico Senior <span class="text-brand px-2">•</span> Animador 3D <span class="text-brand px-2">•</span> Magíster en Creación y Estudios Audiovisuales <span class="text-brand px-2">•</span> Ingeniero de Sistemas',
+                heroSubtitleAcademic: 'Profesor Universitario <span class="text-brand px-2">•</span> Investigador <span class="text-brand px-2">•</span> Magíster en Creación y Estudios Audiovisuales <span class="text-brand px-2">•</span> Artista Técnico Senior <span class="text-brand px-2">•</span> Ingeniero de Sistemas',
                 featPortfolioTitle: 'Portafolio Interactivo',
                 featPortfolioDesc: 'Explora mis últimos proyectos en tiempo real, animaciones y entornos de VR.',
                 featAcademicTitle: 'Espacio Académico',
@@ -204,6 +300,9 @@
                 featMediaTitle: 'Presencia Pública',
                 featMediaDesc: 'Mira entrevistas, detrás de cámaras y charlas de la industria.',
                 comingSoon: 'Contenido en preparación',
+                watchInstagramReel: 'Ver Reel de Instagram',
+                viewInstagramPost: 'Ver Publicación de Instagram',
+                viewLinkedInPost: 'Ver Publicación de LinkedIn',
                 homeHeadings: {
                     profile: 'Perfil Profesional',
                     skills: 'Habilidades',
@@ -214,6 +313,7 @@
                 },
                 titles: {
                     '': 'Luis Carlos Ealo - Artista Técnico Senior',
+                    'edu': 'Luis Carlos Ealo - Profesor Universitario e Investigador',
                     'portfolio': 'Portafolio | Luis Carlos Ealo',
                     'media': 'Media | Luis Carlos Ealo',
                     'academic': 'Académico | Luis Carlos Ealo',
@@ -228,6 +328,68 @@
         let loadCounter = 0;
         const yamlCache = {};
         window.getCurrentLanguage = () => currentLang;
+        window.getCurrentHomeMode = () => (currentSlug === 'edu' ? 'academic' : 'tech');
+
+        function closeAllCvMenus() {
+            document.querySelectorAll('.cv-menu').forEach(menu => menu.classList.add('hidden'));
+            document.querySelectorAll('.download-cv-btn').forEach(btn => btn.setAttribute('aria-expanded', 'false'));
+            const hero = document.getElementById('hero-section');
+            if (hero) hero.classList.remove('z-30');
+        }
+        window.closeAllCvMenus = closeAllCvMenus;
+
+        function toggleCvMenu(menuId, event) {
+            if (event) event.stopPropagation();
+            const menu = document.getElementById(menuId);
+            if (!menu) return;
+            const wasHidden = menu.classList.contains('hidden');
+            closeAllCvMenus();
+            if (wasHidden) {
+                menu.classList.remove('hidden');
+                const trigger = menu.previousElementSibling;
+                if (trigger) trigger.setAttribute('aria-expanded', 'true');
+                if (menuId === 'hero-cv-menu') {
+                    const hero = document.getElementById('hero-section');
+                    if (hero) hero.classList.add('z-30');
+                }
+            }
+        }
+
+        function toggleProfileMode() {
+            closeAllCvMenus();
+            loadSection(currentSlug === 'edu' ? '' : 'edu');
+        }
+
+        function syncHomeModeUI() {
+            const isEdu = currentSlug === 'edu';
+            const dict = I18N[currentLang];
+            const heroSubtitle = document.getElementById('hero-subtitle');
+            if (heroSubtitle) {
+                heroSubtitle.innerHTML = isEdu ? dict.heroSubtitleAcademic : dict.heroSubtitle;
+            }
+            const featAcademic = document.getElementById('feat-card-academic');
+            if (featAcademic) {
+                featAcademic.classList.toggle('md:order-first', isEdu);
+            }
+            document.querySelectorAll('.cv-option').forEach(opt => {
+                const isActive = opt.getAttribute('data-cv-option') === (isEdu ? 'academic' : 'tech');
+                opt.classList.toggle('bg-brand/15', isActive);
+                opt.classList.toggle('border', isActive);
+                opt.classList.toggle('border-brand/30', isActive);
+            });
+            document.querySelectorAll('.cv-mode-switch').forEach(link => {
+                link.setAttribute('href', isEdu ? '/' : '/edu');
+                const lbl = link.querySelector('.cv-mode-switch-label');
+                if (lbl) lbl.textContent = isEdu ? dict.switchToTech : dict.switchToEdu;
+            });
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.cv-dropdown-container')) closeAllCvMenus();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeAllCvMenus();
+        });
 
         function pick(obj, key, lang) {
             if (!obj) return '';
@@ -303,8 +465,7 @@
                 if (dict[key]) el.textContent = dict[key];
             });
 
-            const heroSubtitle = document.getElementById('hero-subtitle');
-            if (heroSubtitle) heroSubtitle.innerHTML = dict.heroSubtitle;
+            syncHomeModeUI();
 
             document.querySelectorAll('.lang-btn').forEach(btn => {
                 const isActive = btn.getAttribute('data-lang-btn') === currentLang;
@@ -354,102 +515,112 @@
             return p;
         }
 
-        function renderHomeYaml(data, lang) {
+        function renderHomeYaml(data, lang, mode = 'tech') {
             const fragment = document.createDocumentFragment();
             const headings = I18N[lang].homeHeadings;
 
-            if (data.profile && data.profile[lang]) {
-                const h2 = document.createElement('h2');
-                h2.textContent = headings.profile;
-                fragment.appendChild(h2);
-                const p = document.createElement('p');
-                p.textContent = data.profile[lang];
-                fragment.appendChild(p);
-            }
+            const builders = {
+                profile() {
+                    const profileObj = (mode === 'academic' && data.profile_academic) ? data.profile_academic : data.profile;
+                    if (!profileObj || !profileObj[lang]) return;
+                    const h2 = document.createElement('h2');
+                    h2.textContent = headings.profile;
+                    fragment.appendChild(h2);
+                    const p = document.createElement('p');
+                    p.textContent = profileObj[lang];
+                    fragment.appendChild(p);
+                },
+                skills() {
+                    if (!Array.isArray(data.skills) || !data.skills.length) return;
+                    const h2 = document.createElement('h2');
+                    h2.textContent = headings.skills;
+                    fragment.appendChild(h2);
+                    data.skills.forEach(skill => {
+                        const cat = pick(skill, 'category', lang);
+                        const items = pick(skill, 'items', lang);
+                        fragment.appendChild(createLineParagraph(cat ? cat + ':' : '', [items]));
+                    });
+                },
+                education() {
+                    if (!Array.isArray(data.education) || !data.education.length) return;
+                    const h2 = document.createElement('h2');
+                    h2.textContent = headings.education;
+                    fragment.appendChild(h2);
+                    data.education.forEach(edu => {
+                        const degree = pick(edu, 'degree', lang);
+                        const details = pick(edu, 'details', lang);
+                        fragment.appendChild(createLineParagraph(degree, [edu.institution || '', details]));
+                    });
+                },
+                experience() {
+                    if (!Array.isArray(data.experience) || !data.experience.length) return;
+                    const h2 = document.createElement('h2');
+                    h2.textContent = headings.experience;
+                    fragment.appendChild(h2);
+                    data.experience.forEach(exp => {
+                        const role = pick(exp, 'role', lang);
+                        const company = pick(exp, 'company', lang);
+                        const period = pick(exp, 'period', lang);
+                        const subline = period ? `${company} | ${period}` : company;
+                        fragment.appendChild(createLineParagraph(role, [subline]));
 
-            if (Array.isArray(data.skills) && data.skills.length) {
-                const h2 = document.createElement('h2');
-                h2.textContent = headings.skills;
-                fragment.appendChild(h2);
-                data.skills.forEach(skill => {
-                    const cat = pick(skill, 'category', lang);
-                    const items = pick(skill, 'items', lang);
-                    fragment.appendChild(createLineParagraph(cat ? cat + ':' : '', [items]));
-                });
-            }
-
-            if (Array.isArray(data.education) && data.education.length) {
-                const h2 = document.createElement('h2');
-                h2.textContent = headings.education;
-                fragment.appendChild(h2);
-                data.education.forEach(edu => {
-                    const degree = pick(edu, 'degree', lang);
-                    const details = pick(edu, 'details', lang);
-                    fragment.appendChild(createLineParagraph(degree, [edu.institution || '', details]));
-                });
-            }
-
-            if (Array.isArray(data.experience) && data.experience.length) {
-                const h2 = document.createElement('h2');
-                h2.textContent = headings.experience;
-                fragment.appendChild(h2);
-                data.experience.forEach(exp => {
-                    const role = pick(exp, 'role', lang);
-                    const company = pick(exp, 'company', lang);
-                    const period = pick(exp, 'period', lang);
-                    const subline = period ? `${company} | ${period}` : company;
-                    fragment.appendChild(createLineParagraph(role, [subline]));
-
-                    if (Array.isArray(exp.bullets) && exp.bullets.length) {
-                        const ul = document.createElement('ul');
-                        exp.bullets.forEach(b => {
-                            const text = typeof b === 'string' ? b : (b[lang] || b.en || b.es || '');
-                            if (!text) return;
-                            const li = document.createElement('li');
-                            li.textContent = text;
-                            ul.appendChild(li);
-                        });
-                        fragment.appendChild(ul);
+                        if (Array.isArray(exp.bullets) && exp.bullets.length) {
+                            const ul = document.createElement('ul');
+                            exp.bullets.forEach(b => {
+                                const text = typeof b === 'string' ? b : (b[lang] || b.en || b.es || '');
+                                if (!text) return;
+                                const li = document.createElement('li');
+                                li.textContent = text;
+                                ul.appendChild(li);
+                            });
+                            fragment.appendChild(ul);
+                        }
+                    });
+                },
+                teaching() {
+                    if (!Array.isArray(data.teaching) || !data.teaching.length) return;
+                    const h2 = document.createElement('h2');
+                    h2.textContent = headings.teaching;
+                    fragment.appendChild(h2);
+                    data.teaching.forEach(item => {
+                        const role = pick(item, 'role', lang);
+                        const inst = pick(item, 'institution', lang);
+                        const period = pick(item, 'period', lang);
+                        const desc = pick(item, 'description', lang);
+                        const subline = period ? `${inst} | ${period}` : inst;
+                        fragment.appendChild(createLineParagraph(role, [subline, desc]));
+                    });
+                },
+                freelance() {
+                    if (!data.freelance || !Array.isArray(data.freelance.reviews) || !data.freelance.reviews.length) return;
+                    const h2 = document.createElement('h2');
+                    h2.textContent = headings.freelance;
+                    fragment.appendChild(h2);
+                    if (data.freelance.author) {
+                        const authorP = document.createElement('p');
+                        authorP.textContent = data.freelance.author;
+                        fragment.appendChild(authorP);
                     }
-                });
-            }
-
-            if (Array.isArray(data.teaching) && data.teaching.length) {
-                const h2 = document.createElement('h2');
-                h2.textContent = headings.teaching;
-                fragment.appendChild(h2);
-                data.teaching.forEach(item => {
-                    const role = pick(item, 'role', lang);
-                    const inst = pick(item, 'institution', lang);
-                    const period = pick(item, 'period', lang);
-                    const desc = pick(item, 'description', lang);
-                    const subline = period ? `${inst} | ${period}` : inst;
-                    fragment.appendChild(createLineParagraph(role, [subline, desc]));
-                });
-            }
-
-            if (data.freelance && Array.isArray(data.freelance.reviews) && data.freelance.reviews.length) {
-                const h2 = document.createElement('h2');
-                h2.textContent = headings.freelance;
-                fragment.appendChild(h2);
-                if (data.freelance.author) {
-                    const authorP = document.createElement('p');
-                    authorP.textContent = data.freelance.author;
-                    fragment.appendChild(authorP);
+                    data.freelance.reviews.forEach(rev => {
+                        const bq = document.createElement('blockquote');
+                        bq.appendChild(createLineParagraph(rev.title || '', [rev.meta || '', rev.quote || '']));
+                        fragment.appendChild(bq);
+                    });
                 }
-                data.freelance.reviews.forEach(rev => {
-                    const bq = document.createElement('blockquote');
-                    bq.appendChild(createLineParagraph(rev.title || '', [rev.meta || '', rev.quote || '']));
-                    fragment.appendChild(bq);
-                });
-            }
+            };
 
+            const order = mode === 'academic'
+                ? ['profile', 'education', 'teaching', 'experience', 'skills', 'freelance']
+                : ['profile', 'skills', 'education', 'experience', 'teaching', 'freelance'];
+
+            order.forEach(key => builders[key]());
             return fragment;
         }
 
-        function buildEmbedElement(rawUrl) {
+        function buildEmbedElement(rawUrl, lang, thumbnail) {
             const url = (rawUrl || '').trim();
             if (!url) return null;
+            const dict = I18N[lang] || I18N.en;
 
             // SoundCloud embed (compact audio player)
             if (url.includes('w.soundcloud.com/player')) {
@@ -463,45 +634,73 @@
                 return iframe;
             }
 
+            // Instagram y LinkedIn: vista compacta aspect-video con enlace directo a la publicación original
+            const igMatch = url.match(/instagram\.com\/(reel|p)\/([^/?#]+)/);
+            if (igMatch || url.includes('linkedin.com')) {
+                let originalUrl = url;
+                let ctaLabel = '';
+                let iconClass = '';
+                let bgClasses = '';
+                let platformName = '';
+
+                if (igMatch) {
+                    const kind = igMatch[1];
+                    const code = igMatch[2];
+                    originalUrl = `https://www.instagram.com/${kind}/${code}/`;
+                    ctaLabel = kind === 'reel' ? dict.watchInstagramReel : dict.viewInstagramPost;
+                    iconClass = 'fa-brands fa-instagram text-3xl text-white';
+                    bgClasses = 'bg-gradient-to-br from-[#833ab4]/25 via-[#fd1d1d]/15 to-[#fcb045]/20';
+                    platformName = 'Instagram';
+                } else {
+                    const urnMatch = url.match(/urn:li:activity:\d+/);
+                    originalUrl = urnMatch
+                        ? `https://www.linkedin.com/feed/update/${urnMatch[0]}/`
+                        : url;
+                    ctaLabel = dict.viewLinkedInPost;
+                    iconClass = 'fa-brands fa-linkedin text-3xl text-[#0a66c2]';
+                    bgClasses = 'bg-gradient-to-br from-[#0a66c2]/25 via-[#0a66c2]/10 to-black/60';
+                    platformName = 'LinkedIn';
+                }
+
+                const preview = document.createElement('a');
+                preview.href = originalUrl;
+                preview.target = '_blank';
+                preview.rel = 'noopener noreferrer';
+                preview.className = `relative w-full aspect-video rounded-xl overflow-hidden my-3 border border-white/10 hover:border-brand/50 shadow-inner flex flex-col items-center justify-center gap-3 cursor-pointer group transition-all ${thumbnail ? 'bg-black/60' : bgClasses}`;
+                const thumbHtml = thumbnail
+                    ? `<img src="${thumbnail}" alt="${platformName}" class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:scale-105 group-hover:opacity-85 transition-all duration-500"><div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-black/25"></div>`
+                    : '';
+                preview.innerHTML = `
+                    ${thumbHtml}
+                    <div class="relative z-10 w-14 h-14 rounded-full bg-black/60 border border-white/20 flex items-center justify-center group-hover:scale-110 group-hover:border-brand/60 transition-transform shadow-lg backdrop-blur-sm">
+                        <i class="${iconClass}"></i>
+                    </div>
+                    <span class="relative z-10 inline-flex items-center gap-2 text-xs font-bold text-white bg-black/65 group-hover:bg-brand/40 border border-white/20 group-hover:border-brand/60 px-4 py-2 rounded-full tracking-wider uppercase transition-all backdrop-blur-sm">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-brand"></i> ${ctaLabel}
+                    </span>
+                `;
+                return preview;
+            }
+
             // YouTube (soporta URL normal, youtu.be, shorts o embed directo)
             let embedUrl = url;
-            let isVertical = false;
             const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
             if (ytMatch) {
                 embedUrl = url.includes('/embed/')
                     ? url
                     : `https://www.youtube.com/embed/${ytMatch[1]}?modestbranding=1&rel=0&iv_load_policy=3`;
-            } else {
-                const igMatch = url.match(/instagram\.com\/(reel|p)\/([^/?#]+)/);
-                if (igMatch) {
-                    isVertical = true;
-                    embedUrl = `https://www.instagram.com/${igMatch[1]}/${igMatch[2]}/embed/`;
-                } else if (url.includes('linkedin.com')) {
-                    isVertical = true;
-                    const urnMatch = url.match(/urn:li:activity:\d+/);
-                    if (!url.includes('/embed/') && urnMatch) {
-                        embedUrl = `https://www.linkedin.com/embed/feed/update/${urnMatch[0]}`;
-                    }
-                }
             }
 
             const wrapper = document.createElement('div');
-            wrapper.className = isVertical
-                ? 'relative w-full h-[600px] rounded-xl overflow-hidden my-3 border border-white/10 shadow-inner bg-white/5'
-                : 'relative w-full aspect-video rounded-xl overflow-hidden my-3 border border-white/10 shadow-inner bg-black/50';
+            wrapper.className = 'relative w-full aspect-video rounded-xl overflow-hidden my-3 border border-white/10 shadow-inner bg-black/50';
 
             const iframe = document.createElement('iframe');
             iframe.className = 'absolute top-0 left-0 w-full h-full';
             iframe.src = embedUrl;
             iframe.setAttribute('frameborder', '0');
             iframe.setAttribute('allowfullscreen', '');
-            if (isVertical) {
-                iframe.setAttribute('scrolling', 'no');
-                iframe.setAttribute('allowtransparency', 'true');
-            } else {
-                iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
-                iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-            }
+            iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+            iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
             wrapper.appendChild(iframe);
             return wrapper;
         }
@@ -516,13 +715,13 @@
                 fragment.appendChild(h2);
 
                 const grid = document.createElement('div');
-                grid.className = 'columns-1 md:columns-2 gap-8 mb-12 mt-4';
+                grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-8 mb-12 mt-4 items-stretch';
                 fragment.appendChild(grid);
 
                 const items = Array.isArray(sec.items) ? sec.items : [];
                 items.forEach(item => {
                     const card = document.createElement('div');
-                    card.className = 'break-inside-avoid mb-8 h-fit glass-card p-6 rounded-2xl border border-white/5 flex flex-col justify-between transition-all duration-300 shadow-xl min-h-[400px]';
+                    card.className = 'h-full glass-card p-6 rounded-2xl border border-white/5 flex flex-col justify-between transition-all duration-300 shadow-xl min-h-[400px]';
 
                     const h3 = document.createElement('h3');
                     h3.className = 'text-xl font-bold text-white mb-2';
@@ -547,28 +746,37 @@
                         card.appendChild(descP);
                     }
 
-                    if (Array.isArray(item.images)) {
-                        item.images.forEach(imgData => {
+                    const validImages = Array.isArray(item.images)
+                        ? item.images.filter(imgData => imgData && pick(imgData, 'src', lang))
+                        : [];
+                    if (validImages.length) {
+                        const isMulti = validImages.length > 1;
+                        const targetContainer = isMulti ? document.createElement('div') : card;
+                        if (isMulti) {
+                            targetContainer.className = 'grid grid-cols-2 gap-3 my-3';
+                            card.appendChild(targetContainer);
+                        }
+                        validImages.forEach(imgData => {
                             const imgSrc = pick(imgData, 'src', lang);
-                            if (!imgData || !imgSrc) return;
                             const img = document.createElement('img');
                             img.src = imgSrc;
                             img.alt = pick(imgData, 'alt', lang) || pick(item, 'title', lang);
-                            img.className = 'w-full h-52 object-cover rounded-xl my-3 border border-white/10 shadow-inner transition-all duration-300';
+                            img.className = `w-full h-52 object-cover rounded-xl ${isMulti ? '' : 'my-3'} border border-white/10 shadow-inner transition-all duration-300`;
                             if (imgData.zoomable) {
                                 img.classList.add('object-top', 'hover:opacity-60', 'cursor-zoom-in');
                                 img.onclick = () => window.openLightbox(img.src);
                             } else {
                                 img.classList.add('hover:scale-[1.02]');
                             }
-                            card.appendChild(img);
+                            targetContainer.appendChild(img);
                         });
                     }
 
                     if (Array.isArray(item.embeds)) {
                         item.embeds.forEach(emb => {
                             const url = typeof emb === 'string' ? emb : (emb && emb.url);
-                            const el = buildEmbedElement(url);
+                            const thumb = typeof emb === 'object' && emb ? emb.thumbnail : '';
+                            const el = buildEmbedElement(url, lang, thumb);
                             if (el) card.appendChild(el);
                         });
                     }
@@ -636,23 +844,27 @@
 
             contentArea.style.opacity = 0;
 
-            if (slug === '') {
+            const isHomePage = slug === '' || slug === 'edu';
+            const navActiveSlug = isHomePage ? '' : slug;
+
+            if (isHomePage) {
                 heroSection.style.display = 'flex';
                 featuredSection.style.display = 'block';
             } else {
                 heroSection.style.display = 'none';
                 featuredSection.style.display = 'none';
             }
+            syncHomeModeUI();
             updateMobileCvButton();
 
             document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.className = btn.getAttribute('data-slug') === slug
+                btn.className = btn.getAttribute('data-slug') === navActiveSlug
                     ? 'text-sm font-semibold text-brand transition-colors nav-btn'
                     : 'text-sm font-semibold text-gray-400 hover:text-white transition-colors nav-btn';
             });
 
             document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
-                btn.className = btn.getAttribute('data-slug') === slug
+                btn.className = btn.getAttribute('data-slug') === navActiveSlug
                     ? 'flex flex-col items-center text-brand transition mobile-nav-btn'
                     : 'flex flex-col items-center text-gray-400 hover:text-white transition mobile-nav-btn';
             });
@@ -670,14 +882,14 @@
 
                 setTimeout(() => {
                     if (myLoad !== loadCounter) return;
-                    const rendered = slug === ''
-                        ? renderHomeYaml(data, currentLang)
+                    const rendered = isHomePage
+                        ? renderHomeYaml(data, currentLang, route.homeMode || 'tech')
                         : renderCardSectionsYaml(data, currentLang);
 
                     contentArea.innerHTML = '';
                     contentArea.appendChild(rendered);
                     contentArea.style.opacity = 1;
-                    if (scrollTop && slug !== '') {
+                    if (scrollTop) {
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                     }
                 }, 300);
@@ -694,7 +906,8 @@
         function updateMobileCvButton() {
             const btn = document.getElementById('mobile-cv-btn');
             if (!btn) return;
-            const shouldShow = currentSlug !== '' || window.scrollY > 380;
+            const isHomePage = currentSlug === '' || currentSlug === 'edu';
+            const shouldShow = !isHomePage || window.scrollY > 380;
             btn.classList.toggle('opacity-100', shouldShow);
             btn.classList.toggle('pointer-events-auto', shouldShow);
             btn.classList.toggle('scale-100', shouldShow);

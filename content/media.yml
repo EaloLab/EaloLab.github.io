@@ -32,6 +32,7 @@ sections:
         description_en: "Discover what photogrammetry is and its applications in the video game industry."
         embeds:
           - url: "https://www.instagram.com/reel/DVZa8F0E0PI/embed/"
+            thumbnail: "media/thumb_ig_photogrammetry.jpg"
 
       - title_es: "Detrás de Cámaras de Torahlive: Animación 3D"
         title_en: "Torahlive's Behind the Scenes: 3D Animation"
@@ -46,6 +47,7 @@ sections:
         description_en: "Insights into my personal journey, background, and how I transitioned into the Technical Art and game development industry."
         embeds:
           - url: "https://www.instagram.com/p/C-lmhgrygHe/embed/"
+            thumbnail: "media/thumb_ig_story.jpg"
 
       - title_es: "Detrás de Cámaras de Torahlive: Líquidos"
         title_en: "Torahlive's Behind the Scenes: Liquids"
@@ -60,6 +62,7 @@ sections:
         description_en: "A breakdown of the day-to-day responsibilities, challenges, and the unique intersection of art and programming required for this role."
         embeds:
           - url: "https://www.instagram.com/p/C5YZ5PHLF7W/embed/"
+            thumbnail: "media/thumb_ig_role.jpg"
 
   - title_es: "Prensa, Academia y Emprendimientos"
     title_en: "Press, Academy & Ventures"
@@ -70,6 +73,7 @@ sections:
         description_en: "Promotional video for the training program led by the Mayor's Office of Medellín, focused on Digital Art and Video Games education."
         embeds:
           - url: "https://www.instagram.com/reel/DYDPDygvTWf/embed/"
+            thumbnail: "media/thumb_ig_estudia.png"
 
       - title_es: "Comunicado de Prensa Ecologías Digitales"
         title_en: "Ecologías Digitales Press Release"
@@ -91,6 +95,7 @@ sections:
         description_en: "Information and open registrations for the academic programs and training offered by PolygonUs."
         embeds:
           - url: "https://www.linkedin.com/embed/feed/update/urn:li:activity:7330356479931146241"
+            thumbnail: "media/thumb_linkedin_academy.jpg"
 
       - title_es: "Ecologías Digitales: Presencias y co-creación en la virtualidad"
         title_en: "Ecologías Digitales: Presencias y co-creación en la virtualidad"
